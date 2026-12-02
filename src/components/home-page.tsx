@@ -145,6 +145,9 @@ export default function HomePage({ performers, highlights = [] }: { performers: 
         </div>
       </section>
 
+      {/* PAST PERFORMERS */}
+      <PerformersCurvedSection performers={performers} className="z-10" />
+
       {/* ABOUT */}
       <section id="about" className="relative z-10 px-5 py-16 sm:px-6 sm:py-20 md:px-10 md:py-32">
         <div className="mx-auto w-full max-w-7xl">
@@ -210,9 +213,6 @@ export default function HomePage({ performers, highlights = [] }: { performers: 
           </div>
         </div>
       </section>
-
-      {/* PAST PERFORMERS */}
-      <PerformersCurvedSection performers={performers} className="z-10" />
 
       {/* PASSES (3D interactive pass) */}
       <section id="passes" className="relative z-10 px-5 py-16 sm:px-6 sm:py-20 md:px-10 md:py-32">
