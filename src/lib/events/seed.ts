@@ -14,9 +14,12 @@ const now = "2025-11-01T00:00:00.000Z";
 type LegacySample = Omit<
   EventRecord,
   | "title"
+  | "subtitle"
   | "day"
   | "theme"
   | "startsAt"
+  | "timeNote"
+  | "coordinators"
   | "rules"
   | "whatsappUrl"
   | "formUrl"
@@ -165,9 +168,12 @@ const legacySamples: LegacySample[] = [
 export const sampleEvents: EventRecord[] = legacySamples.map((sample) => ({
   ...sample,
   title: sample.eventName,
+  subtitle: "",
   day: sample.date === "2025-12-19" ? 1 : 2,
   theme: sample.heading,
   startsAt: new Date(`${sample.date}T${sample.startTime}:00+05:30`).toISOString(),
+  timeNote: "",
+  coordinators: [],
   rules: [],
   whatsappUrl: null,
   formUrl: null,

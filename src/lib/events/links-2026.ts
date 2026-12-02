@@ -18,7 +18,7 @@ const eventLinks: Record<string, EventLinkSeed> = {
     whatsappUrl: wa("KbhQpRF3wFNClJWFu9KPZl"),
     formUrl: form(26),
   },
-  "ff-final-zone-arena": {
+  "final-zone-arena": {
     whatsappUrl: wa("JvUiz9gX6E5EAoFA3G9mfi"),
     formUrl: form(27),
     replaces: ["https://chat.whatsapp.com/JvUiz9gX6E5EAoFA3G9mfi"],
@@ -28,12 +28,12 @@ const eventLinks: Record<string, EventLinkSeed> = {
     formUrl: form(28),
     replaces: ["https://chat.whatsapp.com/KZFyGt6qKCNJK2cy19Go41"],
   },
-  "dance-solo": {
+  "solo-dance": {
     whatsappUrl: wa("KULDg4U0Lqp2Jr5S16cbTh"),
     formUrl: form(29),
     replaces: ["https://chat.whatsapp.com/KULDg4U0Lqp2Jr5S16cbTh"],
   },
-  "dance-group": {
+  "group-dance": {
     whatsappUrl: wa("CxHt2lJT8Yr3iPE5B2w6tq"),
     formUrl: form(30),
     replaces: ["https://chat.whatsapp.com/CxHt2lJT8Yr3iPE5B2w6tq"],
@@ -112,7 +112,7 @@ const eventLinks: Record<string, EventLinkSeed> = {
     whatsappUrl: wa("Hj9KpfJbwU8IzNFHI4SHjk"),
     formUrl: form(39),
   },
-  "body-posing": {
+  "titans-of-anantara": {
     whatsappUrl: wa("LJukQmm5exR7XZb1eDLsO6"),
     formUrl: form(40),
     replaces: ["https://chat.whatsapp.com/LJukQmm5exR7XZb1eDLsO6"],
@@ -135,7 +135,7 @@ const eventLinks: Record<string, EventLinkSeed> = {
     formUrl: form(48),
     replaces: ["https://chat.whatsapp.com/DjFOJkSEfDFJHKeT4ld8sX"],
   },
-  chess: {
+  "mind-masters": {
     whatsappUrl: wa("BxTboS0mi8c42xpTDQfAf2"),
     formUrl: form(47),
     rules: [
@@ -148,25 +148,32 @@ const eventLinks: Record<string, EventLinkSeed> = {
   },
 };
 
+// Themed banner titles map onto the generic subtitle that owns the links.
+// A shared title such as "Cosmic Choreography" intentionally has no entry:
+// matching falls through to the subtitle ("Solo Dance" / "Group Dance").
 const aliases: Record<string, string> = {
-  "mehndi-starlit-hands": "mehndi",
-  "ff-final-zone-arena": "ff-final-zone-arena",
-  "box-cricket-boundary-breakers": "box-cricket",
-  "carrom-orbit-strike": "carrom",
-  "ramp-walk-face-of-galaxia": "ramp-walk",
-  "body-posing-titans-of-anantara-or-galaxia": "body-posing",
-  "football-astro-legends": "football",
-  "debate-clash-of-minds": "debate",
-  "party-makeup-infinite-glam": "party-makeup",
-  "singing-echo-of-orbit": "singing",
-  "rap-cosmic-cypher": "rap",
-  "treasure-hunt-unlock-the-infinity": "treasure-hunt",
-  "treasure-hunt-unlock-the-infinity-chess": "treasure-hunt",
-  "bgmi-space-battle": "bgmi",
-  "volleyball-male": "volleyball",
-  "volleyball-female": "volleyball",
-  "volleyball-cosmic-smashes": "volleyball",
-  "chess-mind-master": "chess",
+  "speak-to-the-stars": "elocution",
+  "starlit-hands": "mehndi",
+  "boundary-breakers": "box-cricket",
+  "orbit-strike": "carrom",
+  "clash-of-minds": "debate",
+  "infinite-glam": "party-makeup",
+  "echo-of-orbit": "singing",
+  "cosmic-cypher": "rap",
+  "unlock-the-infinity": "treasure-hunt",
+  "space-battle": "bgmi",
+  "face-of-galaxia": "ramp-walk",
+  "comic-smashes": "volleyball",
+  "astro-legends": "football",
+  "free-fire": "final-zone-arena",
+  "shark-tank": "bizz-war",
+  "marketing-event": "brand-battle",
+  "sales-event": "sale-star",
+  "case-study": "case-toh-banta-hai",
+  "management-event": "into-the-adverse",
+  "stock-market-event": "stalk-the-stock",
+  "body-posing": "titans-of-anantara",
+  chess: "mind-masters",
 };
 
 export function normalizeEventTitle(value: string): string {
@@ -189,13 +196,18 @@ export function linkKeyForTitle(title: string): string | null {
 export function apply2026Links<
   T extends {
     title: string;
+    subtitle?: string;
     eventName?: string;
     whatsappUrl: string | null;
     formUrl?: string | null;
     rules: string[];
   },
 >(event: T): T {
-  const key = linkKeyForTitle(event.title || event.eventName || "");
+  const key =
+    [event.title, event.subtitle, event.eventName]
+      .filter((value): value is string => Boolean(value))
+      .map((value) => linkKeyForTitle(value))
+      .find((value): value is string => Boolean(value)) ?? null;
   if (!key) return event;
 
   const seed = eventLinks[key];

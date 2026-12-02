@@ -3,14 +3,14 @@
     "id": "00000000-0000-4000-8000-000000000001",
     "slug": "2026-12-17-elocution",
     "heading": "Day 1",
-    "description": "Part of Day 1 at Galaxia i-Fest.",
+    "description": "Elocution",
     "date": "2026-12-17",
-    "startTime": "00:00",
-    "dateTbd": true,
+    "startTime": "11:30",
+    "dateTbd": false,
     "imageUrl": "/Elocution.jpg",
     "imageAlt": "Elocution competition",
-    "eventName": "Elocution",
-    "location": "Venue to be announced",
+    "eventName": "Speak to the Stars",
+    "location": "4th Floor, Room 11",
     "category": "Cultural",
     "actionType": "none",
     "status": "published",
@@ -25,20 +25,32 @@
       "No vulgar, abusive, offensive, political, or discriminatory content.",
       "Reporting time: 20 minutes before the event starts."
     ],
-    "whatsappUrl": null
+    "whatsappUrl": null,
+    "title": "Speak to the Stars",
+    "subtitle": "Elocution",
+    "day": 1,
+    "timeNote": "onwards",
+    "coordinators": [
+      {
+        "name": "Irum Shaikh",
+        "phone": "9619353715"
+      }
+    ],
+    "startsAt": null,
+    "isPublished": true
   },
   {
     "id": "00000000-0000-4000-8000-000000000002",
-    "slug": "2026-12-17-ff-final-zone-arena",
+    "slug": "2026-12-17-final-zone-arena",
     "heading": "Day 1",
-    "description": "Final Zone Arena.",
+    "description": "Free Fire",
     "date": "2026-12-17",
-    "startTime": "00:00",
-    "dateTbd": true,
+    "startTime": "10:30",
+    "dateTbd": false,
     "imageUrl": "/ff%20zone%20arena.jpg",
     "imageAlt": "Final Zone Arena gaming",
-    "eventName": "FF (Final Zone Arena)",
-    "location": "Venue to be announced",
+    "eventName": "Final Zone Arena",
+    "location": "4th Floor, Room 13",
     "category": "Gaming",
     "actionType": "none",
     "status": "published",
@@ -56,20 +68,32 @@
       "At least 2 members must record their POV, and screenshots (SS) are mandatory.",
       "Points: 1st rank 10, 2nd rank 9, 3rd rank 8, 4th rank 7, 5th rank 6, 6th rank 5, 7th rank 4, 8th rank 3. Per kill: 1 point."
     ],
-    "whatsappUrl": "https://chat.whatsapp.com/JvUiz9gX6E5EAoFA3G9mfi"
+    "whatsappUrl": "https://chat.whatsapp.com/JvUiz9gX6E5EAoFA3G9mfi",
+    "title": "Final Zone Arena",
+    "subtitle": "Free Fire",
+    "day": 1,
+    "timeNote": "onwards",
+    "coordinators": [
+      {
+        "name": "Swastik",
+        "phone": "7310020573"
+      }
+    ],
+    "startsAt": null,
+    "isPublished": true
   },
   {
     "id": "00000000-0000-4000-8000-000000000003",
     "slug": "2026-12-17-mehndi-starlit-hands",
     "heading": "Day 1",
-    "description": "Starlit Hands.",
+    "description": "Mehndi",
     "date": "2026-12-17",
-    "startTime": "00:00",
-    "dateTbd": true,
+    "startTime": "11:30",
+    "dateTbd": false,
     "imageUrl": "/menhindi.jpg",
     "imageAlt": "Mehndi art",
-    "eventName": "Mehndi (Starlit Hands)",
-    "location": "Venue to be announced",
+    "eventName": "Starlit Hands",
+    "location": "4th Floor, Room 12",
     "category": "Cultural",
     "actionType": "none",
     "status": "published",
@@ -85,20 +109,32 @@
       "Participants may apply mehndi on their own hand or on a model's hand that they bring themselves.",
       "Breaking any rule, including using prohibited materials or excessive tardiness, may lead to disqualification."
     ],
-    "whatsappUrl": "https://chat.whatsapp.com/KZFyGt6qKCNJK2cy19Go41"
+    "whatsappUrl": "https://chat.whatsapp.com/KZFyGt6qKCNJK2cy19Go41",
+    "title": "Starlit Hands",
+    "subtitle": "Mehndi",
+    "day": 1,
+    "timeNote": "onwards",
+    "coordinators": [
+      {
+        "name": "Bharti",
+        "phone": "6372788954"
+      }
+    ],
+    "startsAt": null,
+    "isPublished": true
   },
   {
     "id": "00000000-0000-4000-8000-000000000004",
-    "slug": "2026-12-17-dance-solo",
+    "slug": "2026-12-17-cosmic-choreography-solo",
     "heading": "Day 1",
-    "description": "Part of Day 1 at Galaxia i-Fest.",
+    "description": "Solo Dance",
     "date": "2026-12-17",
-    "startTime": "00:00",
-    "dateTbd": true,
+    "startTime": "10:00",
+    "dateTbd": false,
     "imageUrl": "/solo%20dance.jpg",
     "imageAlt": "Solo dance performance",
-    "eventName": "Dance – Solo",
-    "location": "Venue to be announced",
+    "eventName": "Cosmic Choreography",
+    "location": "Auditorium",
     "category": "Dance",
     "actionType": "none",
     "status": "published",
@@ -113,20 +149,32 @@
       "Props are allowed but must be handled by the participant only.",
       "Stunts (fire, glass, flips, etc.) are strictly prohibited."
     ],
-    "whatsappUrl": "https://chat.whatsapp.com/KULDg4U0Lqp2Jr5S16cbTh"
+    "whatsappUrl": "https://chat.whatsapp.com/KULDg4U0Lqp2Jr5S16cbTh",
+    "title": "Cosmic Choreography",
+    "subtitle": "Solo Dance",
+    "day": 1,
+    "timeNote": "onwards",
+    "coordinators": [
+      {
+        "name": "Dhriti",
+        "phone": "8452852810"
+      }
+    ],
+    "startsAt": null,
+    "isPublished": true
   },
   {
     "id": "00000000-0000-4000-8000-000000000005",
-    "slug": "2026-12-17-dance-group",
+    "slug": "2026-12-17-cosmic-choreography-group",
     "heading": "Day 1",
-    "description": "Part of Day 1 at Galaxia i-Fest.",
+    "description": "Group Dance",
     "date": "2026-12-17",
-    "startTime": "00:00",
-    "dateTbd": true,
+    "startTime": "10:00",
+    "dateTbd": false,
     "imageUrl": "/group%20dance.jpg",
     "imageAlt": "Group dance performance",
-    "eventName": "Dance – Group",
-    "location": "Venue to be announced",
+    "eventName": "Cosmic Choreography",
+    "location": "Auditorium",
     "category": "Dance",
     "actionType": "none",
     "status": "published",
@@ -142,20 +190,32 @@
       "Props are allowed but must be handled by the participants only.",
       "Stunts (fire, glass, flips, etc.) are strictly prohibited."
     ],
-    "whatsappUrl": "https://chat.whatsapp.com/CxHt2lJT8Yr3iPE5B2w6tq"
+    "whatsappUrl": "https://chat.whatsapp.com/CxHt2lJT8Yr3iPE5B2w6tq",
+    "title": "Cosmic Choreography",
+    "subtitle": "Group Dance",
+    "day": 1,
+    "timeNote": "onwards",
+    "coordinators": [
+      {
+        "name": "Dhriti",
+        "phone": "8452852810"
+      }
+    ],
+    "startsAt": null,
+    "isPublished": true
   },
   {
     "id": "00000000-0000-4000-8000-000000000006",
     "slug": "2026-12-17-ramp-walk-face-of-galaxia",
-    "heading": "Day 1",
-    "description": "Face of Galaxia.",
-    "date": "2026-12-17",
-    "startTime": "00:00",
-    "dateTbd": true,
+    "heading": "Day 2",
+    "description": "Ramp Walk",
+    "date": "2026-12-18",
+    "startTime": "11:00",
+    "dateTbd": false,
     "imageUrl": "/ramp%20walk.jpg",
     "imageAlt": "Ramp walk contestants",
-    "eventName": "Ramp Walk (Face of Galaxia)",
-    "location": "Venue to be announced",
+    "eventName": "Face of Galaxia",
+    "location": "Auditorium",
     "category": "Cultural",
     "actionType": "none",
     "status": "published",
@@ -170,20 +230,32 @@
       "Props are allowed, except hazardous items such as fire, water, or glitter bombs.",
       "Every participant must report 30 minutes before the event for registration and sound check."
     ],
-    "whatsappUrl": null
+    "whatsappUrl": null,
+    "title": "Face of Galaxia",
+    "subtitle": "Ramp Walk",
+    "day": 2,
+    "timeNote": "onwards",
+    "coordinators": [
+      {
+        "name": "Bharti",
+        "phone": "6372788954"
+      }
+    ],
+    "startsAt": null,
+    "isPublished": true
   },
   {
     "id": "00000000-0000-4000-8000-000000000007",
     "slug": "2026-12-17-box-cricket-boundary-breakers",
     "heading": "Day 1",
-    "description": "Boundary Breakers.",
+    "description": "Box Cricket",
     "date": "2026-12-17",
-    "startTime": "00:00",
-    "dateTbd": true,
+    "startTime": "08:30",
+    "dateTbd": false,
     "imageUrl": "/box%20cricket.jpg",
     "imageAlt": "Box cricket match",
-    "eventName": "Box Cricket (Boundary Breakers)",
-    "location": "Venue to be announced",
+    "eventName": "Boundary Breakers",
+    "location": "Ground Floor – Sports Area",
     "category": "Sports",
     "actionType": "none",
     "status": "published",
@@ -202,20 +274,36 @@
       "Strict action will be taken for arguing with referees. The referee's decision is final.",
       "Changes in rules, schedule, or draws are at the discretion of the WCCBM sports committee."
     ],
-    "whatsappUrl": "https://chat.whatsapp.com/GoWj1wgz5YJEWgpPaNb2an"
+    "whatsappUrl": "https://chat.whatsapp.com/GoWj1wgz5YJEWgpPaNb2an",
+    "title": "Boundary Breakers",
+    "subtitle": "Box Cricket",
+    "day": 1,
+    "timeNote": "onwards",
+    "coordinators": [
+      {
+        "name": "Raj",
+        "phone": "8104818500"
+      },
+      {
+        "name": "Ayush",
+        "phone": "9819165955"
+      }
+    ],
+    "startsAt": null,
+    "isPublished": true
   },
   {
     "id": "00000000-0000-4000-8000-000000000008",
     "slug": "2026-12-17-carrom-orbit-strike",
     "heading": "Day 1",
-    "description": "Orbit Strike.",
+    "description": "Carrom",
     "date": "2026-12-17",
-    "startTime": "00:00",
-    "dateTbd": true,
+    "startTime": "10:00",
+    "dateTbd": false,
     "imageUrl": "/carrom.jpg",
     "imageAlt": "Carrom board",
-    "eventName": "Carrom (Orbit Strike)",
-    "location": "Venue to be announced",
+    "eventName": "Orbit Strike",
+    "location": "Gymkhana",
     "category": "Sports",
     "actionType": "none",
     "status": "published",
@@ -231,20 +319,36 @@
       "General carom rules will apply.",
       "Changes in rules, schedule, or draws are at the discretion of the WCCBM sports committee."
     ],
-    "whatsappUrl": "https://chat.whatsapp.com/LWdjh6gWPD57ZhARxiuo7C"
+    "whatsappUrl": "https://chat.whatsapp.com/LWdjh6gWPD57ZhARxiuo7C",
+    "title": "Orbit Strike",
+    "subtitle": "Carrom",
+    "day": 1,
+    "timeNote": "onwards",
+    "coordinators": [
+      {
+        "name": "Abhish",
+        "phone": "9082099978"
+      },
+      {
+        "name": "Omkar",
+        "phone": "9433806063"
+      }
+    ],
+    "startsAt": null,
+    "isPublished": true
   },
   {
     "id": "00000000-0000-4000-8000-000000000009",
-    "slug": "2026-12-17-body-posing",
-    "heading": "Day 1",
-    "description": "Part of Day 1 at Galaxia i-Fest.",
-    "date": "2026-12-17",
-    "startTime": "00:00",
-    "dateTbd": true,
+    "slug": "2026-12-17-titans-of-anantara",
+    "heading": "Day 2",
+    "description": "Body Posing",
+    "date": "2026-12-18",
+    "startTime": "14:00",
+    "dateTbd": false,
     "imageUrl": "/body%20posing.jpg",
     "imageAlt": "Body posing performance",
-    "eventName": "Body Posing",
-    "location": "Venue to be announced",
+    "eventName": "Titans of Anantara",
+    "location": "Auditorium",
     "category": "Cultural",
     "actionType": "none",
     "status": "published",
@@ -263,20 +367,32 @@
       "A category runs only if it has at least 5 athletes. If not, it is combined with the next taller class where possible. If the tallest category has fewer than 5, it is combined with the closest shorter class. If still fewer than 5, more categories are combined, or eventually one open class is run.",
       "Changes in rules, schedule, or draws are at the discretion of the WCCBM sports committee."
     ],
-    "whatsappUrl": "https://chat.whatsapp.com/LJukQmm5exR7XZb1eDLsO6"
+    "whatsappUrl": "https://chat.whatsapp.com/LJukQmm5exR7XZb1eDLsO6",
+    "title": "Titans of Anantara",
+    "subtitle": "Body Posing",
+    "day": 2,
+    "timeNote": "onwards",
+    "coordinators": [
+      {
+        "name": "Prem",
+        "phone": "8097052838"
+      }
+    ],
+    "startsAt": null,
+    "isPublished": true
   },
   {
     "id": "00000000-0000-4000-8000-000000000010",
     "slug": "2026-12-17-stalk-the-stock",
     "heading": "Day 1",
-    "description": "Part of Day 1 at Galaxia i-Fest.",
+    "description": "Stock Market Event",
     "date": "2026-12-17",
-    "startTime": "00:00",
-    "dateTbd": true,
+    "startTime": "09:00",
+    "dateTbd": false,
     "imageUrl": "/stock%20the%20shock.jpg",
     "imageAlt": "Stock market challenge",
     "eventName": "Stalk the Stock",
-    "location": "Venue to be announced",
+    "location": "3rd Floor – F3/03",
     "category": "Tech",
     "actionType": "none",
     "status": "published",
@@ -293,20 +409,27 @@
       "The same prize schedule applies to all three categories. Any tie will be handled at the event venue.",
       "The trading platform and virtual starting capital have not been declared yet."
     ],
-    "whatsappUrl": null
+    "whatsappUrl": null,
+    "title": "Stalk the Stock",
+    "subtitle": "Stock Market Event",
+    "day": 1,
+    "timeNote": "onwards",
+    "coordinators": [],
+    "startsAt": null,
+    "isPublished": true
   },
   {
     "id": "00000000-0000-4000-8000-000000000011",
     "slug": "2026-12-17-case-toh-banta-hai",
     "heading": "Day 1",
-    "description": "Part of Day 1 at Galaxia i-Fest.",
+    "description": "Case Study",
     "date": "2026-12-17",
-    "startTime": "00:00",
-    "dateTbd": true,
+    "startTime": "11:30",
+    "dateTbd": false,
     "imageUrl": "/case%20tho%20banta%20hai.jpg",
     "imageAlt": "Case competition",
     "eventName": "Case Toh Banta Hai",
-    "location": "Venue to be announced",
+    "location": "Ground Floor – G3 & F3/03",
     "category": "Tech",
     "actionType": "none",
     "status": "published",
@@ -323,20 +446,32 @@
       "Submit the PowerPoint through Unstop. The submission deadline is not provided yet (8 December 2026 is unconfirmed).",
       "Judging: clarity and structure 30%, depth of analysis 30%, creativity and innovation 20%, practicality 20%."
     ],
-    "whatsappUrl": "https://chat.whatsapp.com/CwUoMqlgLRPAp8cIbs789E"
+    "whatsappUrl": "https://chat.whatsapp.com/CwUoMqlgLRPAp8cIbs789E",
+    "title": "Case Toh Banta Hai",
+    "subtitle": "Case Study",
+    "day": 1,
+    "timeNote": "onwards",
+    "coordinators": [
+      {
+        "name": "Yash Sakpal",
+        "phone": "9321862750"
+      }
+    ],
+    "startsAt": null,
+    "isPublished": true
   },
   {
     "id": "00000000-0000-4000-8000-000000000101",
     "slug": "2026-12-18-debate-clash-of-minds",
     "heading": "Day 2",
-    "description": "Clash of Minds.",
+    "description": "Debate",
     "date": "2026-12-18",
-    "startTime": "00:00",
-    "dateTbd": true,
+    "startTime": "11:00",
+    "dateTbd": false,
     "imageUrl": "/debate.jpg",
     "imageAlt": "Debate competition",
-    "eventName": "Debate (Clash of Minds)",
-    "location": "Venue to be announced",
+    "eventName": "Clash of Minds",
+    "location": "4th Floor, Room 11",
     "category": "Cultural",
     "actionType": "none",
     "status": "published",
@@ -350,20 +485,32 @@
       "Arguments must be logical, relevant, and supported by evidence.",
       "Conduct: maintain formal and respectful language. No personal attacks."
     ],
-    "whatsappUrl": null
+    "whatsappUrl": null,
+    "title": "Clash of Minds",
+    "subtitle": "Debate",
+    "day": 2,
+    "timeNote": "onwards",
+    "coordinators": [
+      {
+        "name": "Avantika",
+        "phone": "9321200154"
+      }
+    ],
+    "startsAt": null,
+    "isPublished": true
   },
   {
     "id": "00000000-0000-4000-8000-000000000102",
     "slug": "2026-12-18-party-makeup-infinite-glam",
     "heading": "Day 2",
-    "description": "Infinite Glam.",
+    "description": "Party Makeup",
     "date": "2026-12-18",
-    "startTime": "00:00",
-    "dateTbd": true,
+    "startTime": "10:00",
+    "dateTbd": false,
     "imageUrl": "/party%20make%20up.jpg",
     "imageAlt": "Party makeup artists",
-    "eventName": "Party Makeup (Infinite Glam)",
-    "location": "Venue to be announced",
+    "eventName": "Infinite Glam",
+    "location": "4th Floor, Room 12",
     "category": "Cultural",
     "actionType": "none",
     "status": "published",
@@ -378,20 +525,32 @@
       "Originality and creativity are highly encouraged. Use of mobile phones or reference images is strictly prohibited.",
       "Participants must bring their own makeup tools, products, and materials, including brushes, dotting tools, glitters, stickers, rhinestones, etc."
     ],
-    "whatsappUrl": "https://chat.whatsapp.com/Ech2uSiCQzDJpPqYxVKxjY"
+    "whatsappUrl": "https://chat.whatsapp.com/Ech2uSiCQzDJpPqYxVKxjY",
+    "title": "Infinite Glam",
+    "subtitle": "Party Makeup",
+    "day": 2,
+    "timeNote": "onwards",
+    "coordinators": [
+      {
+        "name": "Suman",
+        "phone": "9321322023"
+      }
+    ],
+    "startsAt": null,
+    "isPublished": true
   },
   {
     "id": "00000000-0000-4000-8000-000000000103",
     "slug": "2026-12-18-singing-echo-of-orbit",
     "heading": "Day 2",
-    "description": "Echo of Orbit.",
+    "description": "Singing",
     "date": "2026-12-18",
-    "startTime": "00:00",
-    "dateTbd": true,
+    "startTime": "09:30",
+    "dateTbd": false,
     "imageUrl": "/singing.jpg",
     "imageAlt": "Singing performance",
-    "eventName": "Singing (Echo of Orbit)",
-    "location": "Venue to be announced",
+    "eventName": "Echo of Orbit",
+    "location": "Auditorium",
     "category": "Music",
     "actionType": "none",
     "status": "published",
@@ -406,20 +565,32 @@
       "Prior notice is required to use any instrument (guitar, tabla, dhol, keyboard, etc.) during the performance.",
       "Audio must be submitted at least 3 days before the event day. No end-moment changes are allowed."
     ],
-    "whatsappUrl": "https://chat.whatsapp.com/KFQ1LdHAcHh23DN78WwjT3"
+    "whatsappUrl": "https://chat.whatsapp.com/KFQ1LdHAcHh23DN78WwjT3",
+    "title": "Echo of Orbit",
+    "subtitle": "Singing",
+    "day": 2,
+    "timeNote": "onwards",
+    "coordinators": [
+      {
+        "name": "Swastik",
+        "phone": "7310020573"
+      }
+    ],
+    "startsAt": null,
+    "isPublished": true
   },
   {
     "id": "00000000-0000-4000-8000-000000000104",
     "slug": "2026-12-18-rap-cosmic-cypher",
     "heading": "Day 2",
-    "description": "Cosmic Cypher.",
+    "description": "Rap",
     "date": "2026-12-18",
-    "startTime": "00:00",
-    "dateTbd": true,
+    "startTime": "13:00",
+    "dateTbd": false,
     "imageUrl": "/Rap.jpg",
     "imageAlt": "Rap performance",
-    "eventName": "Rap (Cosmic Cypher)",
-    "location": "Venue to be announced",
+    "eventName": "Cosmic Cypher",
+    "location": "Auditorium / Seminar Room",
     "category": "Music",
     "actionType": "none",
     "status": "published",
@@ -433,20 +604,32 @@
       "Participants may perform a cappella (without background music).",
       "Audio must be submitted at least 5 days before the event day. No end-moment changes are allowed."
     ],
-    "whatsappUrl": "https://chat.whatsapp.com/D8oBzPb5gnTBl25Pp6Xm8Y"
+    "whatsappUrl": "https://chat.whatsapp.com/D8oBzPb5gnTBl25Pp6Xm8Y",
+    "title": "Cosmic Cypher",
+    "subtitle": "Rap",
+    "day": 2,
+    "timeNote": "onwards",
+    "coordinators": [
+      {
+        "name": "Bharti",
+        "phone": "6372788954"
+      }
+    ],
+    "startsAt": null,
+    "isPublished": true
   },
   {
     "id": "00000000-0000-4000-8000-000000000105",
     "slug": "2026-12-18-treasure-hunt-unlock-the-infinity",
     "heading": "Day 2",
-    "description": "Unlock the Infinity.",
+    "description": "Treasure Hunt",
     "date": "2026-12-18",
-    "startTime": "00:00",
-    "dateTbd": true,
+    "startTime": "10:00",
+    "dateTbd": false,
     "imageUrl": "/treasure%20hunt.jpg",
     "imageAlt": "Treasure hunt challenge",
-    "eventName": "Treasure Hunt (Unlock the Infinity)",
-    "location": "Venue to be announced",
+    "eventName": "Unlock the Infinity",
+    "location": "Campus",
     "category": "Adventure",
     "actionType": "none",
     "status": "published",
@@ -461,20 +644,32 @@
       "Boys and girls play separately.",
       "Changes in rules, schedule, or draws are at the discretion of the WCCBM sports committee."
     ],
-    "whatsappUrl": null
+    "whatsappUrl": null,
+    "title": "Unlock the Infinity",
+    "subtitle": "Treasure Hunt",
+    "day": 2,
+    "timeNote": "onwards",
+    "coordinators": [
+      {
+        "name": "Chinmay",
+        "phone": "9152020089"
+      }
+    ],
+    "startsAt": null,
+    "isPublished": true
   },
   {
     "id": "00000000-0000-4000-8000-000000000106",
     "slug": "2026-12-18-volleyball-male",
     "heading": "Day 2",
-    "description": "Male.",
+    "description": "Volleyball",
     "date": "2026-12-18",
-    "startTime": "00:00",
-    "dateTbd": true,
+    "startTime": "09:00",
+    "dateTbd": false,
     "imageUrl": "/vollyball%20male.jpg",
     "imageAlt": "Men's volleyball match",
-    "eventName": "Volleyball (Male)",
-    "location": "Venue to be announced",
+    "eventName": "Comic Smashes",
+    "location": "Volleyball Court",
     "category": "Sports",
     "actionType": "none",
     "status": "published",
@@ -490,20 +685,33 @@
       "No player can play for two colleges or two teams.",
       "Changes in rules, schedule, or draws are at the discretion of the WCCBM sports committee."
     ],
-    "whatsappUrl": "https://chat.whatsapp.com/DjFOJkSEfDFJHKeT4ld8sX"
+    "whatsappUrl": "https://chat.whatsapp.com/DjFOJkSEfDFJHKeT4ld8sX",
+    "title": "Comic Smashes",
+    "subtitle": "Volleyball",
+    "day": 2,
+    "timeNote": "onwards",
+    "coordinators": [
+      {
+        "name": "Akshay",
+        "phone": "9321584779"
+      }
+    ],
+    "startsAt": null,
+    "isPublished": true,
+    "division": "Men"
   },
   {
     "id": "00000000-0000-4000-8000-000000000107",
     "slug": "2026-12-18-volleyball-female",
     "heading": "Day 2",
-    "description": "Female.",
+    "description": "Volleyball",
     "date": "2026-12-18",
-    "startTime": "00:00",
-    "dateTbd": true,
+    "startTime": "09:00",
+    "dateTbd": false,
     "imageUrl": "/vollyball%20femail.jpg",
     "imageAlt": "Women's volleyball match",
-    "eventName": "Volleyball (Female)",
-    "location": "Venue to be announced",
+    "eventName": "Comic Smashes",
+    "location": "Volleyball Court",
     "category": "Sports",
     "actionType": "none",
     "status": "published",
@@ -519,20 +727,33 @@
       "No player can play for two colleges or two teams.",
       "Changes in rules, schedule, or draws are at the discretion of the WCCBM sports committee."
     ],
-    "whatsappUrl": "https://chat.whatsapp.com/DjFOJkSEfDFJHKeT4ld8sX"
+    "whatsappUrl": "https://chat.whatsapp.com/DjFOJkSEfDFJHKeT4ld8sX",
+    "title": "Comic Smashes",
+    "subtitle": "Volleyball",
+    "day": 2,
+    "timeNote": "onwards",
+    "coordinators": [
+      {
+        "name": "Akshay",
+        "phone": "9321584779"
+      }
+    ],
+    "startsAt": null,
+    "isPublished": true,
+    "division": "Women"
   },
   {
     "id": "00000000-0000-4000-8000-000000000108",
     "slug": "2026-12-18-bgmi-space-battle",
     "heading": "Day 2",
-    "description": "Space Battle.",
+    "description": "BGMI",
     "date": "2026-12-18",
-    "startTime": "00:00",
-    "dateTbd": true,
+    "startTime": "09:00",
+    "dateTbd": false,
     "imageUrl": "/bgmi.jpg",
     "imageAlt": "BGMI gaming tournament",
-    "eventName": "BGMI (Space Battle)",
-    "location": "Venue to be announced",
+    "eventName": "Space Battle",
+    "location": "4th Floor, Room 13",
     "category": "Gaming",
     "actionType": "none",
     "status": "published",
@@ -552,20 +773,32 @@
       "At least 2 members must record their POV, and screenshots (SS) are mandatory.",
       "Points: 1st rank 10, 2nd rank 6, 3rd rank 5, 4th rank 4, 5th rank 3, 6th rank 2, 7th rank 1, 8th rank 1. Per kill: 1 point."
     ],
-    "whatsappUrl": "https://chat.whatsapp.com/FwBRyZgTjowAyDwFCIuajn"
+    "whatsappUrl": "https://chat.whatsapp.com/FwBRyZgTjowAyDwFCIuajn",
+    "title": "Space Battle",
+    "subtitle": "BGMI",
+    "day": 2,
+    "timeNote": "onwards",
+    "coordinators": [
+      {
+        "name": "Kundan",
+        "phone": "7039471386"
+      }
+    ],
+    "startsAt": null,
+    "isPublished": true
   },
   {
     "id": "00000000-0000-4000-8000-000000000109",
     "slug": "2026-12-18-into-the-adverse",
-    "heading": "Day 2",
-    "description": "Part of Day 2 at Galaxia i-Fest.",
-    "date": "2026-12-18",
-    "startTime": "00:00",
-    "dateTbd": true,
+    "heading": "Day 1",
+    "description": "Management Event",
+    "date": "2026-12-17",
+    "startTime": "12:30",
+    "dateTbd": false,
     "imageUrl": "/into%20the%20advise.jpg",
-    "imageAlt": "Adventure challenge",
+    "imageAlt": "Management event presentation",
     "eventName": "Into the Adverse",
-    "location": "Venue to be announced",
+    "location": "Ground Floor – G3, Building B",
     "category": "Adventure",
     "actionType": "none",
     "status": "published",
@@ -583,20 +816,36 @@
       "A surprise creative challenge may take place on the event day. Its task and details are still to be decided.",
       "Judging considers creativity, clarity of message, visual quality, originality, and how well the advertisement communicates its idea. Scoring weights are not stated."
     ],
-    "whatsappUrl": "https://chat.whatsapp.com/IP0fNXq97q1HxwvZZfBepk"
+    "whatsappUrl": "https://chat.whatsapp.com/IP0fNXq97q1HxwvZZfBepk",
+    "title": "Into the Adverse",
+    "subtitle": "Management Event",
+    "day": 1,
+    "timeNote": "onwards",
+    "coordinators": [
+      {
+        "name": "Sharvari Khade",
+        "phone": "8591131612"
+      },
+      {
+        "name": "Yash Kalkar",
+        "phone": "9820576971"
+      }
+    ],
+    "startsAt": null,
+    "isPublished": true
   },
   {
     "id": "00000000-0000-4000-8000-000000000110",
     "slug": "2026-12-18-bizz-war",
     "heading": "Day 2",
-    "description": "Part of Day 2 at Galaxia i-Fest.",
+    "description": "Shark Tank",
     "date": "2026-12-18",
-    "startTime": "00:00",
-    "dateTbd": true,
+    "startTime": "12:00",
+    "dateTbd": false,
     "imageUrl": "/bizz%20words.jpg",
     "imageAlt": "Business war competition",
     "eventName": "Bizz-War",
-    "location": "Venue to be announced",
+    "location": "Conference Room / Building B",
     "category": "Tech",
     "actionType": "none",
     "status": "published",
@@ -619,20 +868,32 @@
       "Judging considers creativity, problem-solution fit, market understanding, feasibility, financial clarity, presentation skills, and teamwork. Scoring weights are not stated.",
       "Funding is not guaranteed. The funding amount, selection process, timing, and terms are still to be decided."
     ],
-    "whatsappUrl": "https://chat.whatsapp.com/LlDgpiBb9BNL7Fcz8tmTpe"
+    "whatsappUrl": "https://chat.whatsapp.com/LlDgpiBb9BNL7Fcz8tmTpe",
+    "title": "Bizz-War",
+    "subtitle": "Shark Tank",
+    "day": 2,
+    "timeNote": "onwards",
+    "coordinators": [
+      {
+        "name": "Bincy Babu",
+        "phone": "8108240506"
+      }
+    ],
+    "startsAt": null,
+    "isPublished": true
   },
   {
     "id": "00000000-0000-4000-8000-000000000111",
     "slug": "2026-12-17-football",
     "heading": "Day 1",
-    "description": "Part of Day 1 at Galaxia i-Fest.",
+    "description": "Football",
     "date": "2026-12-17",
-    "startTime": "00:00",
-    "dateTbd": true,
+    "startTime": "08:00",
+    "dateTbd": false,
     "imageUrl": "/vollyball%20male.jpg",
     "imageAlt": "Football match",
-    "eventName": "Football",
-    "location": "Venue to be announced",
+    "eventName": "Astro Legends",
+    "location": "St. Mary's ICSE, Koparkhairane Court",
     "category": "Sports",
     "actionType": "none",
     "status": "published",
@@ -648,20 +909,32 @@
       "Team members cannot be changed after registration until the end of the competition.",
       "Changes in rules, schedule, or draws are at the discretion of the WCCBM sports committee."
     ],
-    "whatsappUrl": null
+    "whatsappUrl": null,
+    "title": "Astro Legends",
+    "subtitle": "Football",
+    "day": 1,
+    "timeNote": "onwards",
+    "coordinators": [
+      {
+        "name": "Prathamesh Kapote",
+        "phone": "7620857630"
+      }
+    ],
+    "startsAt": null,
+    "isPublished": true
   },
   {
     "id": "00000000-0000-4000-8000-000000000112",
     "slug": "2026-12-18-brand-battle",
     "heading": "Day 2",
-    "description": "Part of Day 2 at Galaxia i-Fest.",
+    "description": "Marketing Event",
     "date": "2026-12-18",
-    "startTime": "00:00",
-    "dateTbd": true,
+    "startTime": "13:30",
+    "dateTbd": false,
     "imageUrl": "/bizz%20words.jpg",
     "imageAlt": "Brand Battle competition",
     "eventName": "Brand Battle",
-    "location": "Venue to be announced",
+    "location": "Seminar Hall",
     "category": "General",
     "actionType": "none",
     "status": "published",
@@ -682,20 +955,32 @@
       "Knockout format: the winning team advances and the losing team is eliminated, until the finalists compete for the championship. Organisers may arrange preliminary matches or byes if needed.",
       "Judges use the published scoring criteria, and the team with the higher score wins. In a tie, judges may ask both teams an additional question. The judges' decision is final."
     ],
-    "whatsappUrl": null
+    "whatsappUrl": null,
+    "title": "Brand Battle",
+    "subtitle": "Marketing Event",
+    "day": 2,
+    "timeNote": "onwards",
+    "coordinators": [
+      {
+        "name": "Pratik Zade",
+        "phone": "9833618991"
+      }
+    ],
+    "startsAt": null,
+    "isPublished": true
   },
   {
     "id": "00000000-0000-4000-8000-000000000113",
     "slug": "2026-12-18-sale-star",
     "heading": "Day 2",
-    "description": "Part of Day 2 at Galaxia i-Fest.",
+    "description": "Sales Event",
     "date": "2026-12-18",
-    "startTime": "00:00",
-    "dateTbd": true,
+    "startTime": "10:00",
+    "dateTbd": false,
     "imageUrl": "/case%20tho%20banta%20hai.jpg",
     "imageAlt": "Sale Star competition",
     "eventName": "Sale Star",
-    "location": "Venue to be announced",
+    "location": "Ground Floor – G3",
     "category": "General",
     "actionType": "none",
     "status": "published",
@@ -712,20 +997,32 @@
       "Use only the assigned product. Do not make false claims about its features, performance, or benefits. Offensive language, inappropriate behaviour, or deliberate disruption may lead to disqualification.",
       "Judges apply the same criteria to all participants. The decision is based on the quality of the pitch, not confidence or entertainment value alone. The judges' decision is final. In a tie, they may ask the tied participants one additional question."
     ],
-    "whatsappUrl": null
+    "whatsappUrl": null,
+    "title": "Sale Star",
+    "subtitle": "Sales Event",
+    "day": 2,
+    "timeNote": "onwards",
+    "coordinators": [
+      {
+        "name": "Manisha Yadav",
+        "phone": "9594245478"
+      }
+    ],
+    "startsAt": null,
+    "isPublished": true
   },
   {
     "id": "00000000-0000-4000-8000-000000000114",
     "slug": "2026-12-18-chess",
     "heading": "Day 2",
-    "description": "Mind Master.",
+    "description": "Chess",
     "date": "2026-12-18",
-    "startTime": "00:00",
-    "dateTbd": true,
+    "startTime": "09:00",
+    "dateTbd": false,
     "imageUrl": "/carrom.jpg",
     "imageAlt": "Chess competition",
-    "eventName": "Chess",
-    "location": "Venue to be announced",
+    "eventName": "Mind Masters",
+    "location": "Library",
     "category": "Sports",
     "actionType": "none",
     "status": "published",
@@ -740,6 +1037,18 @@
       "Boys and girls play separately.",
       "Changes in rules, schedule, or draws are at the discretion of the WCCBM sports committee."
     ],
-    "whatsappUrl": null
+    "whatsappUrl": null,
+    "title": "Mind Masters",
+    "subtitle": "Chess",
+    "day": 2,
+    "timeNote": "onwards",
+    "coordinators": [
+      {
+        "name": "Pranay",
+        "phone": "9137711868"
+      }
+    ],
+    "startsAt": null,
+    "isPublished": true
   }
 ]

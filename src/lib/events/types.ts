@@ -1,9 +1,13 @@
 import { z } from "zod";
-import { istDateTimeLocalToUtc } from "./format";
 
 export type EventDay = 1 | 2;
 export type EventStatus = "draft" | "published";
 export type EventActionType = "link" | "calendar" | "none";
+
+export interface EventCoordinator {
+  name: string;
+  phone: string;
+}
 
 /**
  * The festival Events system extends the original card schema rather than
@@ -16,9 +20,20 @@ export interface EventRecord {
 
   // New festival event fields
   title: string;
+  /** Generic event name shown small under the themed title (e.g. "Mehndi"). */
+  subtitle: string;
+  /** Optional split shown as a small badge, used by the two volleyball records. */
+  division?: "Men" | "Women";
   day: EventDay;
   theme: string;
-  startsAt: string | null; // UTC ISO string, entered/displayed in Asia/Kolkata
+  /**
+   * Kept for backwards compatibility. Public schedule times use the plain
+   * `date` + `startTime` values so no timezone conversion can shift them.
+   */
+  startsAt: string | null;
+  /** Plain "onwards" note displayed after the start time. */
+  timeNote: string;
+  coordinators: EventCoordinator[];
   rules: string[];
   whatsappUrl: string | null;
   formUrl: string | null;
@@ -49,9 +64,12 @@ export interface EventRecord {
 
 export interface EventInput {
   title: string;
+  subtitle?: string;
   day: EventDay;
   theme: string;
   startsAt: string | null;
+  timeNote?: string;
+  coordinators?: EventCoordinator[];
   rules: string[];
   whatsappUrl: string | null;
   formUrl?: string | null;
@@ -84,6 +102,11 @@ const isoDateTime = z.string().trim().refine(
   "Use a valid ISO date/time"
 );
 
+export const coordinatorSchema = z.object({
+  name: z.string().trim().min(1, "Coordinator name is required").max(80),
+  phone: z.string().trim().min(1, "Coordinator phone is required").max(20),
+});
+
 export const whatsappUrlSchema = z
   .string()
   .trim()
@@ -108,9 +131,12 @@ export const registrationUrlSchema = z
 export const eventInputSchema = z
   .object({
     title: z.string().trim().min(1, "Title is required").max(80, "Keep the title under 80 characters"),
+    subtitle: z.string().trim().max(120, "Keep the subtitle under 120 characters").optional(),
     day: z.union([z.literal(1), z.literal(2)]),
     theme: z.string().trim().max(120, "Keep the theme under 120 characters"),
     startsAt: isoDateTime.nullable(),
+    timeNote: z.string().trim().max(40, "Keep the time note under 40 characters").optional(),
+    coordinators: z.array(coordinatorSchema).max(8, "Use at most 8 coordinators").optional(),
     rules: z.array(z.string().trim().max(2000, "Keep each rule under 2000 characters")),
     whatsappUrl: whatsappUrlSchema.nullable(),
     formUrl: registrationUrlSchema.nullable(),
@@ -167,23 +193,32 @@ export function normalizeEventPayload(payload: unknown): unknown {
 
   const title = text("title") || text("eventName") || text("heading");
   const date = text("date");
-  const startTime = text("startTime");
   const rawDay = raw.day;
   const day =
     rawDay === 1 || rawDay === "1"
       ? 1
       : rawDay === 2 || rawDay === "2"
         ? 2
-        : date === "2025-12-19"
+        : date === "2025-12-19" || date === "2026-12-17" || date === "2026-12-19"
           ? 1
           : 2;
 
-  const startsAt =
-    raw.startsAt === undefined
-      ? date && startTime
-        ? istDateTimeLocalToUtc(`${date}T${startTime}`)
-        : null
-      : raw.startsAt;
+  const coordinators = Array.isArray(raw.coordinators)
+    ? raw.coordinators
+        .filter(
+          (item): item is Record<string, unknown> =>
+            Boolean(item) && typeof item === "object" && !Array.isArray(item)
+        )
+        .map((item) => ({
+          name: typeof item.name === "string" ? item.name.trim() : "",
+          phone: typeof item.phone === "string" ? item.phone.trim() : "",
+        }))
+        .filter((item) => item.name && item.phone)
+    : [];
+
+  // Public schedule times are stored as plain date + HH:mm values. Do not
+  // round-trip through UTC here, otherwise a timezone shift can move the card.
+  const startsAt = raw.startsAt === undefined ? null : raw.startsAt;
 
   const actionUrl = text("actionUrl");
   let whatsappUrl = raw.whatsappUrl;
@@ -205,9 +240,12 @@ export function normalizeEventPayload(payload: unknown): unknown {
   return {
     ...raw,
     title,
+    subtitle: text("subtitle"),
     day,
     theme: raw.theme === undefined ? "" : raw.theme,
     startsAt,
+    timeNote: text("timeNote"),
+    coordinators,
     rules: Array.isArray(raw.rules) ? raw.rules : [],
     whatsappUrl,
     formUrl,
@@ -233,9 +271,12 @@ export function normalizeEventPayload(payload: unknown): unknown {
 export function eventToInput(event: EventRecord): EventInput {
   return {
     title: event.title,
+    subtitle: event.subtitle,
     day: event.day,
     theme: event.theme,
     startsAt: event.startsAt,
+    timeNote: event.timeNote,
+    coordinators: event.coordinators,
     rules: event.rules,
     whatsappUrl: event.whatsappUrl,
     formUrl: event.formUrl,

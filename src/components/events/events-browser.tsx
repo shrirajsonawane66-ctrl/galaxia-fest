@@ -1,56 +1,62 @@
 "use client";
 
 import * as React from "react";
-import { CalendarX2, Filter } from "lucide-react";
-import { EventCard } from "@/components/ui/card-14";
-import { buildIcs, dayLabel, formatEventTime } from "@/lib/events/format";
+import { CalendarX2, Filter, Sparkles } from "lucide-react";
+import { EventScheduleCard } from "@/components/events/event-schedule-card";
+import { formatEventDateLong } from "@/lib/events/format";
 import type { EventRecord } from "@/lib/events/types";
+import { siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
-function toDate(value: string): Date {
-  return new Date(`${value}T00:00:00+05:30`);
-}
+type DayValue = "all" | "1" | "2" | "3";
 
-/** The reference Events tab order: date, then start time, then sort order. */
+const DAY_TABS: Array<{ value: DayValue; label: string; date: string }> = [
+  { value: "all", label: "All", date: "" },
+  ...siteConfig.eventDays.map((day) => ({
+    value: day.label.replace("Day ", "") as DayValue,
+    label: day.label,
+    date: day.date,
+  })),
+];
+
+const DAY_THREE_MESSAGE =
+  "Day 3: Special performances by Amaal Mallik and Dhvani Bhanushali. Timings and venue will be announced.";
+
+/** Within each day: start time ascending, then title. */
 function sortForBrowser(events: EventRecord[]): EventRecord[] {
   return [...events].sort((a, b) => {
-    if (a.date !== b.date) return a.date.localeCompare(b.date);
-    if (a.startTime !== b.startTime) return a.startTime.localeCompare(b.startTime);
-    return a.sortOrder - b.sortOrder;
+    if (a.startTime !== b.startTime) {
+      if (!a.startTime) return 1;
+      if (!b.startTime) return -1;
+      return a.startTime.localeCompare(b.startTime);
+    }
+    return a.title.localeCompare(b.title);
   });
 }
 
-function actionFor(event: EventRecord): (() => void) | undefined {
-  if (event.actionType === "link" && event.actionUrl) {
-    return () => window.open(event.actionUrl as string, "_blank", "noopener,noreferrer");
-  }
-  if (event.actionType === "calendar") {
-    return () => {
-      const blob = new Blob([buildIcs(event)], { type: "text/calendar;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = `${event.slug}.ics`;
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      URL.revokeObjectURL(url);
-    };
-  }
-  return undefined;
+function dayHeading(dayNumber: number): string {
+  const day = siteConfig.eventDays.find(
+    (item) => item.label === `Day ${dayNumber}`
+  );
+  if (!day) return `Day ${dayNumber}`;
+  return `Day ${dayNumber} · ${formatEventDateLong(day.date)}`;
 }
 
 const filterFocus =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4EDE0] focus-visible:ring-offset-2 focus-visible:ring-offset-[#06123A]";
 
-export function EventsBrowser({ events }: { events: EventRecord[] }) {
-  const [day, setDay] = React.useState("all");
-  const [category, setCategory] = React.useState("all");
+function DayThreeBanner() {
+  return (
+    <div className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.04] px-5 py-5 text-[var(--text-body)] sm:px-6">
+      <Sparkles className="mt-0.5 h-5 w-5 shrink-0 text-[var(--accent)]" aria-hidden />
+      <p className="type-body">{DAY_THREE_MESSAGE}</p>
+    </div>
+  );
+}
 
-  const days = React.useMemo(() => {
-    const unique = Array.from(new Set(events.map((event) => event.date))).sort();
-    return unique.map((date) => ({ value: date, label: dayLabel(date) }));
-  }, [events]);
+export function EventsBrowser({ events }: { events: EventRecord[] }) {
+  const [day, setDay] = React.useState<DayValue>("all");
+  const [category, setCategory] = React.useState("all");
 
   const categories = React.useMemo(
     () => Array.from(new Set(events.map((event) => event.category))).sort(),
@@ -58,34 +64,36 @@ export function EventsBrowser({ events }: { events: EventRecord[] }) {
   );
 
   const filtered = React.useMemo(() => {
+    const dayNumber = day === "all" ? null : Number(day);
     const list = events.filter(
       (event) =>
-        (day === "all" || event.date === day) &&
+        (dayNumber === null || event.day === dayNumber) &&
         (category === "all" || event.category === category)
     );
     return sortForBrowser(list);
   }, [events, day, category]);
 
+  const groups = React.useMemo(() => {
+    return [1, 2]
+      .map((dayNumber) => ({
+        dayNumber,
+        events: filtered.filter((event) => event.day === dayNumber),
+      }))
+      .filter((group) => group.events.length > 0);
+  }, [filtered]);
+
+  const showDayThree = day === "3" || (day === "all" && category === "all");
+  const noEvents = filtered.length === 0;
+
   return (
-    <div className="space-y-8">
+    <div className="space-y-10 md:space-y-14">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex gap-2 overflow-x-auto pr-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:flex-wrap md:overflow-visible md:pr-0" role="tablist" aria-label="Filter events by day">
-          <button
-            type="button"
-            role="tab"
-            aria-selected={day === "all"}
-            onClick={() => setDay("all")}
-            className={cn(
-              "min-h-11 min-w-11 shrink-0 justify-center rounded-full border px-4 py-2 text-sm font-medium transition-colors md:min-h-0 md:min-w-0",
-              filterFocus,
-              day === "all"
-                ? "border-[#E5121F] bg-[#E5121F] text-white"
-                : "border-white/10 bg-white/[0.04] text-[var(--text-body)] hover:border-white/25"
-            )}
-          >
-            All
-          </button>
-          {days.map((item) => (
+        <div
+          className="flex gap-2 overflow-x-auto pr-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:flex-wrap md:overflow-visible md:pr-0"
+          role="tablist"
+          aria-label="Filter events by day"
+        >
+          {DAY_TABS.map((item) => (
             <button
               key={item.value}
               type="button"
@@ -141,7 +149,19 @@ export function EventsBrowser({ events }: { events: EventRecord[] }) {
         </div>
       </div>
 
-      {filtered.length === 0 ? (
+      {day === "3" ? (
+        <section aria-labelledby="day-3-heading">
+          <h2
+            id="day-3-heading"
+            className="font-display text-xl font-bold text-[var(--text-strong)] sm:text-2xl"
+          >
+            {dayHeading(3)}
+          </h2>
+          <div className="mt-5">
+            <DayThreeBanner />
+          </div>
+        </section>
+      ) : noEvents ? (
         <div className="flex flex-col items-center justify-center rounded-2xl border border-white/10 bg-white/[0.04] px-6 py-20 text-center">
           <CalendarX2 className="h-8 w-8 text-[var(--text-muted)]" aria-hidden />
           <p className="type-body mt-4">
@@ -166,30 +186,36 @@ export function EventsBrowser({ events }: { events: EventRecord[] }) {
           )}
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 xl:grid-cols-3">
-          {filtered.map((event) => {
-            const action = actionFor(event);
-            return (
-              <EventCard
-                key={event.id}
-                heading={event.heading}
-                description={event.description}
-                date={toDate(event.date)}
-                dateLabel={dayLabel(event.date)}
-                imageUrl={event.imageUrl}
-                imageAlt={event.imageAlt}
-                eventName={event.eventName}
-                location={event.location}
-                time={formatEventTime(event)}
-                actionLabel={event.actionType === "none" ? undefined : event.actionLabel}
-                onActionClick={action}
-                featured={event.featured}
-                rules={event.rules}
-                whatsappUrl={event.whatsappUrl}
-                formUrl={event.formUrl}
-              />
-            );
-          })}
+        <div className="space-y-12 md:space-y-16">
+          {groups.map((group) => (
+            <section key={group.dayNumber} aria-labelledby={`day-${group.dayNumber}-heading`}>
+              <h2
+                id={`day-${group.dayNumber}-heading`}
+                className="font-display text-xl font-bold text-[var(--text-strong)] sm:text-2xl"
+              >
+                {dayHeading(group.dayNumber)}
+              </h2>
+              <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 xl:grid-cols-3">
+                {group.events.map((event) => (
+                  <EventScheduleCard key={event.id} event={event} />
+                ))}
+              </div>
+            </section>
+          ))}
+
+          {showDayThree && (
+            <section aria-labelledby="day-3-heading">
+              <h2
+                id="day-3-heading"
+                className="font-display text-xl font-bold text-[var(--text-strong)] sm:text-2xl"
+              >
+                {dayHeading(3)}
+              </h2>
+              <div className="mt-5">
+                <DayThreeBanner />
+              </div>
+            </section>
+          )}
         </div>
       )}
     </div>

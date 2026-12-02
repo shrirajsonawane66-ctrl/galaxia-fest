@@ -23,7 +23,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { adminApi as api } from "@/lib/admin-api";
-import { formatStartsAt, sortEvents } from "@/lib/events/format";
+import { formatEventSchedule, sortEvents } from "@/lib/events/format";
 import { thumbnailForTitle } from "@/lib/events/thumbnails";
 import type { EventRecord } from "@/lib/events/types";
 import { cn } from "@/lib/utils";
@@ -227,15 +227,17 @@ export default function AdminEventsPage() {
                           <div className="truncate font-medium text-[var(--text-strong)]">
                             {event.title}
                           </div>
-                          {event.theme && (
-                            <div className="truncate text-[var(--text-muted)]">{event.theme}</div>
+                          {(event.subtitle || event.theme) && (
+                            <div className="truncate text-[var(--text-muted)]">
+                              {event.subtitle || event.theme}
+                            </div>
                           )}
                         </div>
                       </div>
                     </td>
                     <td className="p-3">{event.day === 1 ? "Day 1" : "Day 2"}</td>
                     <td className="whitespace-nowrap p-3">
-                      {formatStartsAt(event.startsAt)}
+                      {formatEventSchedule(event) || "Not scheduled"}
                     </td>
                     <td className="p-3 text-center">{event.rules.length}</td>
                     <td className="p-3">
@@ -323,7 +325,7 @@ export default function AdminEventsPage() {
 
       <p className="type-small flex items-center gap-2">
         <CalendarDays className="h-4 w-4" aria-hidden />
-        Dates shown in IST. All times are stored in UTC.
+        Dates and times are plain IST values, stored exactly as shown.
       </p>
 
       {editorOpen && (

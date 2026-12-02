@@ -1,0 +1,413 @@
+[
+  {
+    "formId": 26,
+    "title": "Speak to the Stars",
+    "subtitle": "Elocution",
+    "day": 1,
+    "date": "2026-12-17",
+    "startTime": "11:30",
+    "timeNote": "onwards",
+    "venue": "4th Floor, Room 11",
+    "coordinators": [
+      {
+        "name": "Irum Shaikh",
+        "phone": "9619353715"
+      }
+    ]
+  },
+  {
+    "formId": 27,
+    "title": "Final Zone Arena",
+    "subtitle": "Free Fire",
+    "day": 1,
+    "date": "2026-12-17",
+    "startTime": "10:30",
+    "timeNote": "onwards",
+    "venue": "4th Floor, Room 13",
+    "coordinators": [
+      {
+        "name": "Swastik",
+        "phone": "7310020573"
+      }
+    ]
+  },
+  {
+    "formId": 28,
+    "title": "Starlit Hands",
+    "subtitle": "Mehndi",
+    "day": 1,
+    "date": "2026-12-17",
+    "startTime": "11:30",
+    "timeNote": "onwards",
+    "venue": "4th Floor, Room 12",
+    "coordinators": [
+      {
+        "name": "Bharti",
+        "phone": "6372788954"
+      }
+    ]
+  },
+  {
+    "formId": 29,
+    "title": "Cosmic Choreography",
+    "subtitle": "Solo Dance",
+    "day": 1,
+    "date": "2026-12-17",
+    "startTime": "10:00",
+    "timeNote": "onwards",
+    "venue": "Auditorium",
+    "coordinators": [
+      {
+        "name": "Dhriti",
+        "phone": "8452852810"
+      }
+    ]
+  },
+  {
+    "formId": 30,
+    "title": "Cosmic Choreography",
+    "subtitle": "Group Dance",
+    "day": 1,
+    "date": "2026-12-17",
+    "startTime": "10:00",
+    "timeNote": "onwards",
+    "venue": "Auditorium",
+    "coordinators": [
+      {
+        "name": "Dhriti",
+        "phone": "8452852810"
+      }
+    ]
+  },
+  {
+    "formId": 31,
+    "title": "Boundary Breakers",
+    "subtitle": "Box Cricket",
+    "day": 1,
+    "date": "2026-12-17",
+    "startTime": "08:30",
+    "timeNote": "onwards",
+    "venue": "Ground Floor – Sports Area",
+    "coordinators": [
+      {
+        "name": "Raj",
+        "phone": "8104818500"
+      },
+      {
+        "name": "Ayush",
+        "phone": "9819165955"
+      }
+    ]
+  },
+  {
+    "formId": 32,
+    "title": "Orbit Strike",
+    "subtitle": "Carrom",
+    "day": 1,
+    "date": "2026-12-17",
+    "startTime": "10:00",
+    "timeNote": "onwards",
+    "venue": "Gymkhana",
+    "coordinators": [
+      {
+        "name": "Abhish",
+        "phone": "9082099978"
+      },
+      {
+        "name": "Omkar",
+        "phone": "9433806063"
+      }
+    ]
+  },
+  {
+    "formId": 33,
+    "title": "Clash of Minds",
+    "subtitle": "Debate",
+    "day": 2,
+    "date": "2026-12-18",
+    "startTime": "11:00",
+    "timeNote": "onwards",
+    "venue": "4th Floor, Room 11",
+    "coordinators": [
+      {
+        "name": "Avantika",
+        "phone": "9321200154"
+      }
+    ]
+  },
+  {
+    "formId": 34,
+    "title": "Infinite Glam",
+    "subtitle": "Party Makeup",
+    "day": 2,
+    "date": "2026-12-18",
+    "startTime": "10:00",
+    "timeNote": "onwards",
+    "venue": "4th Floor, Room 12",
+    "coordinators": [
+      {
+        "name": "Suman",
+        "phone": "9321322023"
+      }
+    ]
+  },
+  {
+    "formId": 35,
+    "title": "Echo of Orbit",
+    "subtitle": "Singing",
+    "day": 2,
+    "date": "2026-12-18",
+    "startTime": "09:30",
+    "timeNote": "onwards",
+    "venue": "Auditorium",
+    "coordinators": [
+      {
+        "name": "Swastik",
+        "phone": "7310020573"
+      }
+    ]
+  },
+  {
+    "formId": 36,
+    "title": "Cosmic Cypher",
+    "subtitle": "Rap",
+    "day": 2,
+    "date": "2026-12-18",
+    "startTime": "13:00",
+    "timeNote": "onwards",
+    "venue": "Auditorium / Seminar Room",
+    "coordinators": [
+      {
+        "name": "Bharti",
+        "phone": "6372788954"
+      }
+    ]
+  },
+  {
+    "formId": 37,
+    "title": "Unlock the Infinity",
+    "subtitle": "Treasure Hunt",
+    "day": 2,
+    "date": "2026-12-18",
+    "startTime": "10:00",
+    "timeNote": "onwards",
+    "venue": "Campus",
+    "coordinators": [
+      {
+        "name": "Chinmay",
+        "phone": "9152020089"
+      }
+    ]
+  },
+  {
+    "formId": 38,
+    "title": "Space Battle",
+    "subtitle": "BGMI",
+    "day": 2,
+    "date": "2026-12-18",
+    "startTime": "09:00",
+    "timeNote": "onwards",
+    "venue": "4th Floor, Room 13",
+    "coordinators": [
+      {
+        "name": "Kundan",
+        "phone": "7039471386"
+      }
+    ]
+  },
+  {
+    "formId": 39,
+    "title": "Face of Galaxia",
+    "subtitle": "Ramp Walk",
+    "day": 2,
+    "date": "2026-12-18",
+    "startTime": "11:00",
+    "timeNote": "onwards",
+    "venue": "Auditorium",
+    "coordinators": [
+      {
+        "name": "Bharti",
+        "phone": "6372788954"
+      }
+    ]
+  },
+  {
+    "formId": 40,
+    "title": "Titans of Anantara",
+    "subtitle": "Body Posing",
+    "day": 2,
+    "date": "2026-12-18",
+    "startTime": "14:00",
+    "timeNote": "onwards",
+    "venue": "Auditorium",
+    "coordinators": [
+      {
+        "name": "Prem",
+        "phone": "8097052838"
+      }
+    ]
+  },
+  {
+    "formId": 41,
+    "title": "Into the Adverse",
+    "subtitle": "Management Event",
+    "day": 1,
+    "date": "2026-12-17",
+    "startTime": "12:30",
+    "timeNote": "onwards",
+    "venue": "Ground Floor – G3, Building B",
+    "coordinators": [
+      {
+        "name": "Sharvari Khade",
+        "phone": "8591131612"
+      },
+      {
+        "name": "Yash Kalkar",
+        "phone": "9820576971"
+      }
+    ]
+  },
+  {
+    "formId": 42,
+    "title": "Sale Star",
+    "subtitle": "Sales Event",
+    "day": 2,
+    "date": "2026-12-18",
+    "startTime": "10:00",
+    "timeNote": "onwards",
+    "venue": "Ground Floor – G3",
+    "coordinators": [
+      {
+        "name": "Manisha Yadav",
+        "phone": "9594245478"
+      }
+    ]
+  },
+  {
+    "formId": 43,
+    "title": "Stalk the Stock",
+    "subtitle": "Stock Market Event",
+    "day": 1,
+    "date": "2026-12-17",
+    "startTime": "09:00",
+    "timeNote": "onwards",
+    "venue": "3rd Floor – F3/03",
+    "coordinators": []
+  },
+  {
+    "formId": 44,
+    "title": "Case Toh Banta Hai",
+    "subtitle": "Case Study",
+    "day": 1,
+    "date": "2026-12-17",
+    "startTime": "11:30",
+    "timeNote": "onwards",
+    "venue": "Ground Floor – G3 & F3/03",
+    "coordinators": [
+      {
+        "name": "Yash Sakpal",
+        "phone": "9321862750"
+      }
+    ]
+  },
+  {
+    "formId": 45,
+    "title": "Bizz-War",
+    "subtitle": "Shark Tank",
+    "day": 2,
+    "date": "2026-12-18",
+    "startTime": "12:00",
+    "timeNote": "onwards",
+    "venue": "Conference Room / Building B",
+    "coordinators": [
+      {
+        "name": "Bincy Babu",
+        "phone": "8108240506"
+      }
+    ]
+  },
+  {
+    "formId": 46,
+    "title": "Brand Battle",
+    "subtitle": "Marketing Event",
+    "day": 2,
+    "date": "2026-12-18",
+    "startTime": "13:30",
+    "timeNote": "onwards",
+    "venue": "Seminar Hall",
+    "coordinators": [
+      {
+        "name": "Pratik Zade",
+        "phone": "9833618991"
+      }
+    ]
+  },
+  {
+    "formId": 47,
+    "title": "Mind Masters",
+    "subtitle": "Chess",
+    "day": 2,
+    "date": "2026-12-18",
+    "startTime": "09:00",
+    "timeNote": "onwards",
+    "venue": "Library",
+    "coordinators": [
+      {
+        "name": "Pranay",
+        "phone": "9137711868"
+      }
+    ]
+  },
+  {
+    "formId": 48,
+    "title": "Comic Smashes",
+    "subtitle": "Volleyball",
+    "day": 2,
+    "date": "2026-12-18",
+    "startTime": "09:00",
+    "timeNote": "onwards",
+    "venue": "Volleyball Court",
+    "coordinators": [
+      {
+        "name": "Akshay",
+        "phone": "9321584779"
+      }
+    ],
+    "recordId": "00000000-0000-4000-8000-000000000106",
+    "division": "Men"
+  },
+  {
+    "formId": 48,
+    "title": "Comic Smashes",
+    "subtitle": "Volleyball",
+    "day": 2,
+    "date": "2026-12-18",
+    "startTime": "09:00",
+    "timeNote": "onwards",
+    "venue": "Volleyball Court",
+    "coordinators": [
+      {
+        "name": "Akshay",
+        "phone": "9321584779"
+      }
+    ],
+    "recordId": "00000000-0000-4000-8000-000000000107",
+    "division": "Women"
+  },
+  {
+    "formId": 49,
+    "title": "Astro Legends",
+    "subtitle": "Football",
+    "day": 1,
+    "date": "2026-12-17",
+    "startTime": "08:00",
+    "timeNote": "onwards",
+    "venue": "St. Mary's ICSE, Koparkhairane Court",
+    "coordinators": [
+      {
+        "name": "Prathamesh Kapote",
+        "phone": "7620857630"
+      }
+    ]
+  }
+]

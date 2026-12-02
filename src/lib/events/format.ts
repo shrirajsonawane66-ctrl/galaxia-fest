@@ -14,6 +14,46 @@ export function formatEventDate(date: string): string {
   });
 }
 
+/** Weekday + long date, computed from the plain YYYY-MM-DD value (no TZ shift). */
+export function formatEventDateLong(date: string): string {
+  const [year, month, day] = date.split("-").map(Number);
+  if (!year || !month || !day) return date;
+  return new Date(Date.UTC(year, month - 1, day)).toLocaleDateString("en-GB", {
+    timeZone: "UTC",
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
+}
+
+/** Short weekday + date, e.g. "Thu, 17 Dec 2026". */
+export function formatEventDateShort(date: string): string {
+  const [year, month, day] = date.split("-").map(Number);
+  if (!year || !month || !day) return date;
+  return new Date(Date.UTC(year, month - 1, day)).toLocaleDateString("en-GB", {
+    timeZone: "UTC",
+    weekday: "short",
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+  });
+}
+
+/**
+ * The public schedule line uses the plain stored date and time, never a UTC
+ * timestamp. Result: "Thu, 17 Dec 2026 · 10:00 AM onwards".
+ */
+export function formatEventSchedule(event: Pick<EventRecord, "date" | "startTime" | "timeNote">): string {
+  const parts: string[] = [];
+  if (event.date) parts.push(formatEventDateShort(event.date));
+  if (event.startTime) {
+    const time = formatTime12h(event.startTime);
+    parts.push(event.timeNote ? `${time} ${event.timeNote}` : time);
+  }
+  return parts.join(" · ");
+}
+
 export function formatTime12h(value: string): string {
   const [hourRaw, minute] = value.split(":").map(Number);
   if (Number.isNaN(hourRaw) || Number.isNaN(minute)) return value;

@@ -14,11 +14,8 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { adminApi as api } from "@/lib/admin-api";
-import {
-  istDateTimeLocalToUtc,
-  utcToIstDateTimeLocal,
-} from "@/lib/events/format";
 import { EVENT_THUMBNAILS, thumbnailForTitle } from "@/lib/events/thumbnails";
+import type { EventCoordinator } from "@/lib/events/types";
 import {
   cleanedRules,
   eventInputSchema,
@@ -32,9 +29,15 @@ type FormValues = import("zod").infer<typeof eventInputSchema>;
 
 const defaults: FormValues = {
   title: "",
+  subtitle: "",
   day: 1,
   theme: "",
   startsAt: null,
+  date: "",
+  startTime: "",
+  timeNote: "",
+  coordinators: [],
+  location: "",
   rules: [],
   whatsappUrl: null,
   formUrl: null,
@@ -62,7 +65,6 @@ export default function EventEditor({
     handleSubmit,
     reset,
     watch,
-    setError,
     formState: { errors },
   } = useForm<FormValues>({
     resolver: zodResolver(eventInputSchema),
@@ -70,7 +72,7 @@ export default function EventEditor({
   });
 
   const [rules, setRules] = React.useState<string[]>([]);
-  const [startsAtLocal, setStartsAtLocal] = React.useState("");
+  const [coordinators, setCoordinators] = React.useState<EventCoordinator[]>([]);
   const [whatsapp, setWhatsapp] = React.useState("");
   const [formLink, setFormLink] = React.useState("");
   const [customThumbnail, setCustomThumbnail] = React.useState<string | null>(null);
@@ -82,9 +84,15 @@ export default function EventEditor({
       const input = eventToInput(initial);
       reset({
         title: input.title,
+        subtitle: input.subtitle || "",
         day: input.day,
         theme: input.theme,
-        startsAt: input.startsAt,
+        startsAt: null,
+        date: input.date || "",
+        startTime: input.startTime || "",
+        timeNote: input.timeNote || "",
+        coordinators: input.coordinators || [],
+        location: input.location || "",
         rules: input.rules,
         whatsappUrl: input.whatsappUrl,
         formUrl: input.formUrl,
@@ -94,14 +102,14 @@ export default function EventEditor({
         imageAlt: input.imageAlt || "",
       });
       setRules(input.rules);
-      setStartsAtLocal(utcToIstDateTimeLocal(initial.startsAt));
+      setCoordinators(input.coordinators || []);
       setWhatsapp(input.whatsappUrl || "");
       setFormLink(input.formUrl || "");
       setCustomThumbnail(initial.imageUrl || null);
     } else {
       reset(defaults);
       setRules([]);
-      setStartsAtLocal("");
+      setCoordinators([]);
       setWhatsapp("");
       setFormLink("");
       setCustomThumbnail(null);
@@ -123,16 +131,37 @@ export default function EventEditor({
     });
   };
 
+  const updateCoordinator = (
+    index: number,
+    key: keyof EventCoordinator,
+    value: string
+  ) => {
+    setCoordinators((current) =>
+      current.map((coordinator, i) =>
+        i === index ? { ...coordinator, [key]: value } : coordinator
+      )
+    );
+  };
+
   const submit = handleSubmit(async (data) => {
-    const startsAt = startsAtLocal ? istDateTimeLocalToUtc(startsAtLocal) : null;
-    if (startsAtLocal && !startsAt) {
-      setError("startsAt", { message: "Enter a valid date and time in IST" });
-      return;
-    }
     const cleanRules = cleanedRules(rules);
     const tooLong = cleanRules.find((rule) => rule.length > 2000);
     if (tooLong) {
       toast.error("Each rule must be under 2000 characters");
+      return;
+    }
+
+    const cleanCoordinators = coordinators
+      .map((coordinator) => ({
+        name: coordinator.name.trim(),
+        phone: coordinator.phone.trim(),
+      }))
+      .filter((coordinator) => coordinator.name && coordinator.phone);
+    const invalidCoordinator = coordinators.some(
+      (coordinator) => !coordinator.name.trim() !== !coordinator.phone.trim()
+    );
+    if (invalidCoordinator) {
+      toast.error("Each coordinator needs both a name and a phone number");
       return;
     }
 
@@ -160,17 +189,23 @@ export default function EventEditor({
     try {
       const payload = {
         ...data,
-        startsAt,
+        subtitle: data.subtitle || "",
+        // Plain IST date/time values are the source of truth for the schedule.
+        startsAt: null,
+        date: data.date || "",
+        startTime: data.startTime || "",
+        timeNote: data.timeNote || "",
+        coordinators: cleanCoordinators,
+        location: data.location || "",
         rules: cleanRules,
         whatsappUrl,
         formUrl,
         imageUrl: thumbnail,
         imageAlt: `${data.title} thumbnail`,
         eventName: data.title,
-        heading: data.title,
-        description: data.theme || "",
-        location: "TBA",
-        category: "General",
+        heading: `Day ${data.day}`,
+        description: data.subtitle || data.theme || "",
+        category: initial?.category ?? "General",
         actionType: "none" as const,
         status: data.isPublished ? ("published" as const) : ("draft" as const),
       };
@@ -211,8 +246,9 @@ export default function EventEditor({
             {initial ? "Edit event" : "Add event"}
           </DialogTitle>
           <DialogDescription>
-            Times are entered in IST (UTC+05:30) and stored in UTC. Leave the
-            date empty for “Date to be announced”. Drafts stay hidden publicly.
+            Dates and times are entered in IST and stored as plain local values,
+            so the schedule never shifts. Leave a field empty to hide it. Drafts
+            stay hidden publicly.
           </DialogDescription>
         </DialogHeader>
 
@@ -223,7 +259,7 @@ export default function EventEditor({
                 {...register("title")}
                 maxLength={80}
                 className={inputClass}
-                placeholder="Elocution"
+                placeholder="Speak to the Stars"
               />
             </Field>
             <Field label="Day" error={errors.day?.message}>
@@ -234,22 +270,42 @@ export default function EventEditor({
             </Field>
           </div>
 
-          <Field label="Theme (optional)" error={errors.theme?.message}>
+          <Field label="Subtitle (generic event name)" error={errors.subtitle?.message}>
             <input
-              {...register("theme")}
+              {...register("subtitle")}
               maxLength={120}
               className={inputClass}
-              placeholder="Speak to the Stars"
+              placeholder="Elocution"
             />
           </Field>
 
-          <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="Date & time (IST)" hint="Leave empty for TBA">
+          {/* Legacy themed-name field, kept so existing records round-trip. */}
+          <input type="hidden" {...register("theme")} />
+
+          <div className="grid gap-4 sm:grid-cols-3">
+            <Field label="Date (IST)" error={errors.date?.message}>
+              <input type="date" {...register("date")} className={inputClass} />
+            </Field>
+            <Field label="Start time (IST)" error={errors.startTime?.message}>
+              <input type="time" {...register("startTime")} className={inputClass} />
+            </Field>
+            <Field label="Time note" error={errors.timeNote?.message} hint="e.g. onwards">
               <input
-                type="datetime-local"
-                value={startsAtLocal}
-                onChange={(event) => setStartsAtLocal(event.target.value)}
+                {...register("timeNote")}
+                maxLength={40}
                 className={inputClass}
+                placeholder="onwards"
+              />
+            </Field>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-[2fr_1fr]">
+            <Field label="Venue" error={errors.location?.message}>
+              <input
+                {...register("location")}
+                maxLength={120}
+                className={inputClass}
+                placeholder="Auditorium"
               />
             </Field>
             <Field label="Sort order" error={errors.sortOrder?.message}>
@@ -261,6 +317,66 @@ export default function EventEditor({
                 className={inputClass}
               />
             </Field>
+          </div>
+
+          <div>
+            <div className="mb-2 flex items-center justify-between gap-3">
+              <span className="text-sm text-[var(--text-muted)]">
+                Event in-charge / coordinators
+              </span>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="min-h-11 rounded-full sm:min-h-0"
+                onClick={() =>
+                  setCoordinators((current) => [...current, { name: "", phone: "" }])
+                }
+              >
+                <Plus className="h-3.5 w-3.5" /> Add coordinator
+              </Button>
+            </div>
+            <div className="space-y-2">
+              {coordinators.length === 0 && (
+                <p className="type-small">
+                  No coordinator set. The public card will show the general festival
+                  contact instead.
+                </p>
+              )}
+              {coordinators.map((coordinator, index) => (
+                <div key={index} className="flex flex-col gap-2 sm:flex-row sm:items-center">
+                  <input
+                    value={coordinator.name}
+                    onChange={(event) =>
+                      updateCoordinator(index, "name", event.target.value)
+                    }
+                    className={`${inputClass} flex-1`}
+                    placeholder="Name"
+                    aria-label={`Coordinator ${index + 1} name`}
+                  />
+                  <input
+                    value={coordinator.phone}
+                    onChange={(event) =>
+                      updateCoordinator(index, "phone", event.target.value)
+                    }
+                    className={`${inputClass} flex-1`}
+                    placeholder="Phone number"
+                    aria-label={`Coordinator ${index + 1} phone`}
+                    inputMode="tel"
+                  />
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setCoordinators((current) => current.filter((_, i) => i !== index))
+                    }
+                    aria-label={`Remove coordinator ${index + 1}`}
+                    className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded text-red-300/80 hover:bg-red-500/15 md:h-9 md:w-9"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </button>
+                </div>
+              ))}
+            </div>
           </div>
 
           <div>

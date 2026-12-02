@@ -12,6 +12,7 @@ import {
 import { formatStartsAt } from "@/lib/events/format";
 import { thumbnailForTitle } from "@/lib/events/thumbnails";
 import type { EventRecord } from "@/lib/events/types";
+import { SHOW_EVENT_WHATSAPP_BUTTON } from "@/lib/events/ui-flags";
 import { cn } from "@/lib/utils";
 
 const THREE_HOURS_MS = 3 * 60 * 60 * 1000;
@@ -144,32 +145,32 @@ export function FestivalEventCard({
           </details>
         )}
 
-        <div className="mt-auto grid gap-2 border-t border-white/10 pt-4">
-          {event.formUrl && (
-            <a
-              href={event.formUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-[#E5121F] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#FF1F2D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4EDE0] focus-visible:ring-offset-2 focus-visible:ring-offset-[#06123A]"
-            >
-              <ClipboardList className="h-4 w-4" aria-hidden />
-              Register Now
-            </a>
-          )}
-          {event.whatsappUrl ? (
-            <a
-              href={event.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-4 py-2 text-sm font-semibold text-[#052e16] transition-colors hover:bg-[#1ebe5d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4EDE0] focus-visible:ring-offset-2 focus-visible:ring-offset-[#06123A]"
-            >
-              <MessageCircle className="h-4 w-4" aria-hidden />
-              Join WhatsApp Group
-            </a>
-          ) : (
-            <p className="type-small">WhatsApp group link coming soon.</p>
-          )}
-        </div>
+        {(event.formUrl || (SHOW_EVENT_WHATSAPP_BUTTON && event.whatsappUrl)) && (
+          <div className="mt-auto grid gap-2 border-t border-white/10 pt-4">
+            {event.formUrl && (
+              <a
+                href={event.formUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-[#E5121F] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#FF1F2D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4EDE0] focus-visible:ring-offset-2 focus-visible:ring-offset-[#06123A]"
+              >
+                <ClipboardList className="h-4 w-4" aria-hidden />
+                Register Now
+              </a>
+            )}
+            {SHOW_EVENT_WHATSAPP_BUTTON && event.whatsappUrl && (
+              <a
+                href={event.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-4 py-2 text-sm font-semibold text-[#052e16] transition-colors hover:bg-[#1ebe5d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4EDE0] focus-visible:ring-offset-2 focus-visible:ring-offset-[#06123A]"
+              >
+                <MessageCircle className="h-4 w-4" aria-hidden />
+                Join WhatsApp Group
+              </a>
+            )}
+          </div>
+        )}
       </div>
     </article>
   );

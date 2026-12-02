@@ -12,6 +12,7 @@ import {
   MapPin,
   MessageCircle,
 } from "lucide-react";
+import { SHOW_EVENT_WHATSAPP_BUTTON } from "@/lib/events/ui-flags";
 import { cn } from "@/lib/utils";
 
 export interface EventCardProps {
@@ -135,8 +136,13 @@ export function EventCard({
           </details>
         )}
 
-        {(formUrl || whatsappUrl) && (
-          <div className="grid gap-2 sm:grid-cols-2">
+        {(formUrl || (SHOW_EVENT_WHATSAPP_BUTTON && whatsappUrl)) && (
+          <div
+            className={cn(
+              "grid gap-2",
+              SHOW_EVENT_WHATSAPP_BUTTON && whatsappUrl && formUrl && "sm:grid-cols-2"
+            )}
+          >
             {formUrl && (
               <a
                 href={formUrl}
@@ -148,7 +154,7 @@ export function EventCard({
                 Register Now
               </a>
             )}
-            {whatsappUrl && (
+            {SHOW_EVENT_WHATSAPP_BUTTON && whatsappUrl && (
               <a
                 href={whatsappUrl}
                 target="_blank"

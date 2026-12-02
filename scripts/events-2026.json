@@ -2,8 +2,8 @@
   {
     "day": 1,
     "sortOrder": 1,
-    "title": "Elocution",
-    "theme": "Speak to the Stars",
+    "title": "Speak to the Stars",
+    "theme": "Elocution",
     "thumbnail": "/Elocution.jpg",
     "rules": [
       "Individual participation only.",
@@ -17,8 +17,8 @@
   {
     "day": 1,
     "sortOrder": 2,
-    "title": "FF (Final Zone Arena)",
-    "theme": "Final Zone Arena",
+    "title": "Final Zone Arena",
+    "theme": "Free Fire",
     "thumbnail": "/ff%20zone%20arena.jpg",
     "rules": [
       "A team must have 4+1 players. Each team must have a team name.",
@@ -35,8 +35,8 @@
   {
     "day": 1,
     "sortOrder": 3,
-    "title": "Mehndi",
-    "theme": "Starlit Hands",
+    "title": "Starlit Hands",
+    "theme": "Mehndi",
     "thumbnail": "/menhindi.jpg",
     "rules": [
       "Participants must bring their own natural mehndi cones and materials. Chemical colours, glitter, stickers, or stencils are generally prohibited.",
@@ -51,8 +51,8 @@
   {
     "day": 1,
     "sortOrder": 4,
-    "title": "Dance - Solo",
-    "theme": "Cosmic Choreography",
+    "title": "Cosmic Choreography",
+    "theme": "Solo Dance",
     "thumbnail": "/solo%20dance.jpg",
     "rules": [
       "Maximum performance time: 3 minutes.",
@@ -66,8 +66,8 @@
   {
     "day": 1,
     "sortOrder": 5,
-    "title": "Dance - Group",
-    "theme": "Cosmic Choreography",
+    "title": "Cosmic Choreography",
+    "theme": "Group Dance",
     "thumbnail": "/group%20dance.jpg",
     "rules": [
       "Each team must have a maximum of 8 members.",
@@ -82,8 +82,8 @@
   {
     "day": 1,
     "sortOrder": 6,
-    "title": "Ramp Walk",
-    "theme": "Face of Galaxia",
+    "title": "Face of Galaxia",
+    "theme": "Ramp Walk",
     "thumbnail": "/ramp%20walk.jpg",
     "rules": [
       "Duration: 3 minutes.",
@@ -97,8 +97,8 @@
   {
     "day": 1,
     "sortOrder": 7,
-    "title": "Box Cricket",
-    "theme": "Boundary Breakers",
+    "title": "Boundary Breakers",
+    "theme": "Box Cricket",
     "thumbnail": "/box%20cricket.jpg",
     "rules": [
       "A team has 8+1 players. The extra 1 player is compulsory.",
@@ -116,8 +116,8 @@
   {
     "day": 1,
     "sortOrder": 8,
-    "title": "Carom",
-    "theme": "Orbit Strike",
+    "title": "Orbit Strike",
+    "theme": "Carrom",
     "thumbnail": "/carrom.jpg",
     "rules": [
       "Singles and doubles categories will be played.",
@@ -132,8 +132,8 @@
   {
     "day": 1,
     "sortOrder": 9,
-    "title": "Football",
-    "theme": "",
+    "title": "Astro Legends",
+    "theme": "Football",
     "thumbnail": "/vollyball%20male.jpg",
     "rules": [
       "5 players per side (5-a-side). 2 rolling substitutes.",
@@ -148,8 +148,8 @@
   {
     "day": 1,
     "sortOrder": 10,
-    "title": "Body Posing",
-    "theme": "Titans of Anantara or Galaxia",
+    "title": "Titans of Anantara",
+    "theme": "Body Posing",
     "thumbnail": "/body%20posing.jpg",
     "rules": [
       "Two height categories: up to 170 cm, and 170 cm and above.",
@@ -168,7 +168,7 @@
     "day": 1,
     "sortOrder": 11,
     "title": "Stalk the Stock",
-    "theme": "",
+    "theme": "Stock Market Event",
     "thumbnail": "/stock%20the%20shock.jpg",
     "rules": [
       "Category 1: intraday stock trading. Category 2: futures and options (F&O). Category 3: Other (details to be confirmed).",
@@ -185,7 +185,7 @@
     "day": 1,
     "sortOrder": 12,
     "title": "Case Toh Banta Hai",
-    "theme": "",
+    "theme": "Case Study",
     "thumbnail": "/case%20tho%20banta%20hai.jpg",
     "rules": [
       "Choose one case study from the 10 provided.",
@@ -202,7 +202,7 @@
     "day": 1,
     "sortOrder": 13,
     "title": "Into the Adverse",
-    "theme": "",
+    "theme": "Management Event",
     "thumbnail": "/into%20the%20advise.jpg",
     "rules": [
       "Submit one creative photo and one advertisement reel of 10 to 25 seconds. Both must use the same idea or message.",
@@ -219,8 +219,8 @@
   {
     "day": 2,
     "sortOrder": 1,
-    "title": "Debate",
-    "theme": "Clash of Minds",
+    "title": "Clash of Minds",
+    "theme": "Debate",
     "thumbnail": "/debate.jpg",
     "rules": [
       "Only 2 participants per group.",
@@ -233,8 +233,8 @@
   {
     "day": 2,
     "sortOrder": 2,
-    "title": "Party Makeup",
-    "theme": "Infinite Glam",
+    "title": "Infinite Glam",
+    "theme": "Party Makeup",
     "thumbnail": "/party%20make%20up.jpg",
     "rules": [
       "Participants must report at least 20 minutes before the start at the venue.",
@@ -248,8 +248,8 @@
   {
     "day": 2,
     "sortOrder": 3,
-    "title": "Singing",
-    "theme": "Echo of Orbit",
+    "title": "Echo of Orbit",
+    "theme": "Singing",
     "thumbnail": "/singing.jpg",
     "rules": [
       "Participants must register before the deadline.",
@@ -263,8 +263,8 @@
   {
     "day": 2,
     "sortOrder": 4,
-    "title": "Rap",
-    "theme": "Cosmic Cypher",
+    "title": "Cosmic Cypher",
+    "theme": "Rap",
     "thumbnail": "/Rap.jpg",
     "rules": [
       "Performance time: 2 to 3 minutes.",
@@ -277,8 +277,8 @@
   {
     "day": 2,
     "sortOrder": 5,
-    "title": "Treasure Hunt (Unlock the Infinity) - Chess",
-    "theme": "Unlock the Infinity",
+    "title": "Mind Masters",
+    "theme": "Chess",
     "thumbnail": "/treasure%20hunt.jpg",
     "rules": [
       "Knockout format.",
@@ -292,8 +292,8 @@
   {
     "day": 2,
     "sortOrder": 6,
-    "title": "Volleyball",
-    "theme": "Gravity Smash",
+    "title": "Comic Smashes",
+    "theme": "Volleyball",
     "thumbnail": "/vollyball%20male.jpg",
     "rules": [
       "A squad has 12 players (6 playing and 6 substitutes).",
@@ -308,8 +308,8 @@
   {
     "day": 2,
     "sortOrder": 7,
-    "title": "BGMI",
-    "theme": "Space Battle",
+    "title": "Space Battle",
+    "theme": "BGMI",
     "thumbnail": "/bgmi.jpg",
     "rules": [
       "A team must have 4+1 players. Each team must have a team name.",
@@ -329,7 +329,7 @@
     "day": 2,
     "sortOrder": 8,
     "title": "Brand Battle",
-    "theme": "",
+    "theme": "Marketing Event",
     "thumbnail": "/bizz%20words.jpg",
     "rules": [
       "Each team may register up to 4 participants. Registration fee: ₹300 per team.",
@@ -350,7 +350,7 @@
     "day": 2,
     "sortOrder": 9,
     "title": "Bizz-War",
-    "theme": "",
+    "theme": "Shark Tank",
     "thumbnail": "/bizz%20words.jpg",
     "rules": [
       "A team may have up to 4 members. Only registered members may take part, and every team member must attend.",
@@ -373,7 +373,7 @@
     "day": 2,
     "sortOrder": 10,
     "title": "Sale Star",
-    "theme": "",
+    "theme": "Sales Event",
     "thumbnail": "/case%20tho%20banta%20hai.jpg",
     "rules": [
       "Each participant randomly selects one product from the mystery box. Participants may not choose a product in advance or exchange the selected item.",

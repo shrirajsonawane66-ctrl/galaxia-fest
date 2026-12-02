@@ -17,6 +17,7 @@ import {
   cleanedRules,
   eventToInput,
   slugify,
+  type EventCoordinator,
   type EventDay,
   type EventInput,
   type EventRecord,
@@ -30,8 +31,11 @@ const DATA_FILE = path.join(DATA_DIR, "events.json");
 
 type NewEventColumns = {
   day: number | null;
+  subtitle: string | null;
   theme: string | null;
   starts_at: string | null;
+  time_note: string | null;
+  coordinators: EventCoordinator[] | null;
   rules: string[] | null;
   whatsapp_url: string | null;
   form_url: string | null;
@@ -137,6 +141,20 @@ function safeRegistrationUrl(value: string | null | undefined): string | null {
   }
 }
 
+function normalizeCoordinators(value: unknown): EventCoordinator[] {
+  if (!Array.isArray(value)) return [];
+  return value
+    .filter(
+      (item): item is Record<string, unknown> =>
+        Boolean(item) && typeof item === "object" && !Array.isArray(item)
+    )
+    .map((item) => ({
+      name: typeof item.name === "string" ? item.name.trim() : "",
+      phone: typeof item.phone === "string" ? item.phone.trim() : "",
+    }))
+    .filter((item) => item.name && item.phone);
+}
+
 function fromLegacyRow(row: LegacyEventRow): EventRecord {
   const title = row.title || "Untitled event";
   const now = new Date().toISOString();
@@ -145,9 +163,12 @@ function fromLegacyRow(row: LegacyEventRow): EventRecord {
     id: row.id,
     slug: row.slug,
     title,
+    subtitle: row.subtitle ?? "",
     day: eventDay(row),
     theme: row.theme ?? "",
     startsAt,
+    timeNote: row.time_note ?? "",
+    coordinators: normalizeCoordinators(row.coordinators),
     rules: Array.isArray(row.rules) ? row.rules : [],
     whatsappUrl: safeWhatsappUrl(row.whatsapp_url ?? null),
     formUrl: safeRegistrationUrl(row.form_url),
@@ -160,7 +181,7 @@ function fromLegacyRow(row: LegacyEventRow): EventRecord {
     imageUrl: row.image_url ?? row.thumbnail_url ?? undefined,
     imageAlt: undefined,
     eventName: title,
-    location: row.venue ?? "TBA",
+    location: row.venue ?? "",
     category: row.category ?? "General",
     actionLabel: undefined,
     actionType: "none",
@@ -180,10 +201,13 @@ function fromRow(row: EventRow): EventRecord {
     id: row.id,
     slug: row.slug,
     title,
+    subtitle: row.subtitle ?? "",
     day: eventDay(row),
     theme: row.theme ?? "",
     startsAt:
       row.starts_at !== undefined ? row.starts_at : startsAtFromLegacy(row.date, row.start_time),
+    timeNote: row.time_note ?? "",
+    coordinators: normalizeCoordinators(row.coordinators),
     rules: Array.isArray(row.rules) ? row.rules : [],
     whatsappUrl: safeWhatsappUrl(row.whatsapp_url ?? null),
     formUrl: safeRegistrationUrl(row.form_url),
@@ -196,7 +220,7 @@ function fromRow(row: EventRow): EventRecord {
     imageUrl: row.image_url ?? undefined,
     imageAlt: row.image_alt ?? undefined,
     eventName: title,
-    location: row.location ?? "TBA",
+    location: row.location ?? "",
     category: row.category ?? "General",
     actionLabel: row.action_label ?? undefined,
     actionType:
@@ -230,22 +254,25 @@ function toRow(input: EventInput) {
   const title = input.title;
   return {
     day: input.day,
+    subtitle: input.subtitle || null,
     theme: input.theme || null,
     starts_at: input.startsAt,
+    time_note: input.timeNote || null,
+    coordinators: input.coordinators ?? [],
     rules: cleanedRules(input.rules),
     whatsapp_url: input.whatsappUrl,
     form_url: input.formUrl ?? null,
     is_published: input.isPublished,
     slug: input.eventName ? slugify(input.eventName) : slugify(title),
     heading: input.heading ?? title,
-    description: input.description ?? input.theme ?? "",
+    description: input.description ?? input.subtitle ?? input.theme ?? "",
     date: date || null,
     start_time: startTime || null,
     end_time: input.endTime || null,
     image_url: input.imageUrl || null,
     image_alt: input.imageAlt ?? `${title} thumbnail`,
     event_name: input.eventName ?? title,
-    location: input.location ?? "TBA",
+    location: input.location ?? "",
     category: input.category ?? "General",
     action_label: input.actionLabel || null,
     action_type: input.actionType ?? "none",
@@ -290,22 +317,25 @@ function toRecord(input: EventInput, id: string, slug: string, now: string): Eve
     id,
     slug,
     title,
+    subtitle: input.subtitle ?? "",
     day: input.day,
     theme: input.theme,
     startsAt: input.startsAt,
+    timeNote: input.timeNote ?? "",
+    coordinators: input.coordinators ?? [],
     rules: cleanedRules(input.rules),
     whatsappUrl: input.whatsappUrl,
     formUrl: input.formUrl ?? null,
     isPublished: input.isPublished,
     heading: input.heading ?? title,
-    description: input.description ?? input.theme ?? "",
+    description: input.description ?? input.subtitle ?? input.theme ?? "",
     date,
     startTime,
     endTime: input.endTime || undefined,
     imageUrl: input.imageUrl || undefined,
     imageAlt: input.imageAlt ?? `${title} thumbnail`,
     eventName: input.eventName ?? title,
-    location: input.location ?? "TBA",
+    location: input.location ?? "",
     category: input.category ?? "General",
     actionLabel: input.actionLabel,
     actionType: input.actionType ?? "none",
@@ -382,9 +412,12 @@ function localSeedEvents(): EventRecord[] {
   const referenceRecords = reference2026Events.map((event) => {
     const input: EventInput = {
       title: event.eventName,
-      day: event.heading === "Day 1" ? 1 : 2,
+      subtitle: event.subtitle,
+      day: event.day ?? (event.heading === "Day 1" ? 1 : 2),
       theme: "",
       startsAt: null,
+      timeNote: event.timeNote,
+      coordinators: event.coordinators,
       rules: event.rules,
       whatsappUrl: event.whatsappUrl,
       formUrl: null,
@@ -405,6 +438,7 @@ function localSeedEvents(): EventRecord[] {
     };
     return {
       ...toRecord(input, event.id, event.slug, now),
+      division: event.division,
       dateTbd: event.dateTbd,
       createdAt: event.createdAt,
       updatedAt: event.updatedAt,
@@ -421,10 +455,13 @@ function normalizeLocalEvent(event: EventRecord): EventRecord {
     ...event,
     formUrl: safeRegistrationUrl(event.formUrl),
     title,
+    subtitle: event.subtitle ?? "",
     day: event.day === 1 || event.day === 2 ? event.day : event.date === "2025-12-19" ? 1 : 2,
     theme: event.theme ?? "",
     startsAt:
       event.startsAt !== undefined ? event.startsAt : startsAtFromLegacy(event.date, event.startTime),
+    timeNote: event.timeNote ?? "",
+    coordinators: normalizeCoordinators(event.coordinators),
     rules: Array.isArray(event.rules) ? event.rules : [],
     whatsappUrl: safeWhatsappUrl(event.whatsappUrl ?? null),
     isPublished: event.isPublished ?? event.status === "published",
