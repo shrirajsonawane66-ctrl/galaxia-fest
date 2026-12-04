@@ -235,17 +235,8 @@ export function SilkBackground() {
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
-      const viewport = window.visualViewport;
-      const cssWidth = Math.max(
-        1,
-        viewport?.width || rect.width || window.innerWidth,
-      );
-      const cssHeight = Math.max(
-        1,
-        viewport?.height || rect.height || window.innerHeight,
-      );
-      canvas.style.width = `${cssWidth}px`;
-      canvas.style.height = `${cssHeight}px`;
+      const cssWidth = Math.max(1, rect.width || window.innerWidth);
+      const cssHeight = Math.max(1, rect.height || window.innerHeight);
       const device = window.devicePixelRatio || 1;
       const dprCap = cssWidth < 768 ? 1.25 : 2;
       const budgetScale = Math.sqrt(MAX_PIXELS / (cssWidth * cssHeight));
