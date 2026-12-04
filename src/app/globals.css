@@ -46,6 +46,7 @@ body {
   /* The site-wide nebula (rendered in the root layout) paints above this.
      Keep the body transparent so the fixed background is never covered. */
   background: transparent;
+  isolation: isolate;
   color: var(--text-body);
   font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   overflow-x: clip;
