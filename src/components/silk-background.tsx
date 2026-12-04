@@ -106,6 +106,8 @@ void main() {
 `;
 
 const MAX_PIXELS = 2400000;
+const FALLBACK_BACKGROUND =
+  "radial-gradient(ellipse at 18% 72%, rgba(108, 88, 255, 0.72), transparent 55%), radial-gradient(ellipse at 80% 34%, rgba(177, 140, 255, 0.55), transparent 48%), radial-gradient(ellipse at 50% 50%, rgba(255, 190, 220, 0.2), transparent 64%), #0b1037";
 
 export function SilkBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -114,13 +116,17 @@ export function SilkBackground() {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
+    canvas.style.background = FALLBACK_BACKGROUND;
     const gl = canvas.getContext("webgl", {
-      alpha: false,
+      alpha: true,
       antialias: false,
       depth: false,
       stencil: false,
     });
-    if (!gl) return;
+    if (!gl) {
+      console.warn("Silk background is using its CSS fallback because WebGL is unavailable.");
+      return;
+    }
 
     let program: WebGLProgram | null = null;
     let buffer: WebGLBuffer | null = null;
@@ -144,6 +150,10 @@ export function SilkBackground() {
       gl.shaderSource(shader, source);
       gl.compileShader(shader);
       if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+        console.warn(
+          "Silk background shader compilation failed:",
+          gl.getShaderInfoLog(shader),
+        );
         gl.deleteShader(shader);
         return null;
       }
@@ -173,14 +183,24 @@ export function SilkBackground() {
       gl.deleteShader(fs);
 
       if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+        console.warn(
+          "Silk background program linking failed:",
+          gl.getProgramInfoLog(prog),
+        );
+        gl.deleteProgram(prog);
+        return;
+      }
+
+      const vertexBuffer = gl.createBuffer();
+      if (!vertexBuffer) {
+        console.error("Silk background could not create its vertex buffer.");
         gl.deleteProgram(prog);
         return;
       }
 
       program = prog;
+      buffer = vertexBuffer;
       gl.useProgram(program);
-
-      buffer = gl.createBuffer();
       gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
       gl.bufferData(
         gl.ARRAY_BUFFER,
@@ -215,10 +235,19 @@ export function SilkBackground() {
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
-      const cssWidth = Math.max(1, rect.width || window.innerWidth);
-      const cssHeight = Math.max(1, rect.height || window.innerHeight);
+      const viewport = window.visualViewport;
+      const cssWidth = Math.max(
+        1,
+        viewport?.width || rect.width || window.innerWidth,
+      );
+      const cssHeight = Math.max(
+        1,
+        viewport?.height || rect.height || window.innerHeight,
+      );
+      canvas.style.width = `${cssWidth}px`;
+      canvas.style.height = `${cssHeight}px`;
       const device = window.devicePixelRatio || 1;
-      const dprCap = window.innerWidth < 768 ? 1.5 : 2;
+      const dprCap = cssWidth < 768 ? 1.25 : 2;
       const budgetScale = Math.sqrt(MAX_PIXELS / (cssWidth * cssHeight));
       const scale = Math.min(dprCap, device, budgetScale);
       const width = Math.max(1, Math.round(cssWidth * scale));
@@ -281,6 +310,7 @@ export function SilkBackground() {
       event.preventDefault();
       contextLost = true;
       stop();
+      canvas.style.background = FALLBACK_BACKGROUND;
     };
 
     const onContextRestored = () => {
@@ -291,6 +321,8 @@ export function SilkBackground() {
       uShape = null;
       uSurface = null;
       setup();
+      if (!program) return;
+      canvas.style.background = FALLBACK_BACKGROUND;
       resize();
       if (reduced) {
         draw(6.0);
@@ -305,8 +337,6 @@ export function SilkBackground() {
 
     setup();
     if (!program) {
-      const lose = gl.getExtension("WEBGL_lose_context");
-      if (lose) lose.loseContext();
       return;
     }
 
@@ -317,6 +347,8 @@ export function SilkBackground() {
     document.addEventListener("visibilitychange", onVisibility);
     media.addEventListener("change", onMotionChange);
     window.addEventListener("resize", onWindowResize);
+    window.addEventListener("orientationchange", onWindowResize);
+    window.visualViewport?.addEventListener("resize", onWindowResize);
 
     if (typeof ResizeObserver !== "undefined") {
       resizeObserver = new ResizeObserver(() => resize());
@@ -336,6 +368,8 @@ export function SilkBackground() {
       document.removeEventListener("visibilitychange", onVisibility);
       media.removeEventListener("change", onMotionChange);
       window.removeEventListener("resize", onWindowResize);
+      window.removeEventListener("orientationchange", onWindowResize);
+      window.visualViewport?.removeEventListener("resize", onWindowResize);
       if (resizeObserver) {
         resizeObserver.disconnect();
         resizeObserver = null;
@@ -351,7 +385,8 @@ export function SilkBackground() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 -z-20 block h-full w-full"
+      className="pointer-events-none fixed inset-0 -z-20 block h-screen w-screen"
+      style={{ height: "100dvh" }}
     />
   );
 }
