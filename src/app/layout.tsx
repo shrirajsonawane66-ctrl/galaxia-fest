@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { IntroVideo } from "@/components/ui/intro-video";
 import NebulaBackground from "@/components/nebula-background";
+import { SilkBackground } from "@/components/silk-background";
 
 // Self-hosted latin subsets (copied once from the Google Fonts build, OFL).
 // Declaring them locally instead of via `next/font/google` does two things:
@@ -96,6 +97,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://images.unsplash.com" crossOrigin="anonymous" />
       </head>
       <body className="overflow-x-clip font-sans antialiased">
+        <SilkBackground />
         <NebulaBackground />
         <IntroVideo
           src="/videos/intro.mp4"

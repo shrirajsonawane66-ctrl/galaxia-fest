@@ -14,7 +14,7 @@ export function NebulaBackground() {
   return (
     <div
       aria-hidden
-      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#06123a]"
+      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
     >
       <div className="nebula-drift absolute inset-[-4%]">
         <Image
