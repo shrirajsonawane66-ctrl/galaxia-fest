@@ -1,6 +1,7 @@
 "use client"
 import { useEffect, useState, useRef } from "react"
 import dynamic from "next/dynamic"
+import Image from "next/image"
 import { ArrowRight, Rocket, Play, ChevronDown } from "lucide-react"
 import SiteNav from "@/components/site-nav"
 import { PerformersCurvedSection } from "@/components/performers/performers-curved-section"
@@ -22,6 +23,13 @@ const focusRing =
 
 function cnButton(className: string) {
   return `rounded-full ${focusRing} ${className}`
+}
+
+const artistImages: Record<string, string> = {
+  "Kaustubh Agarwal": "/New%20folder/7.png",
+  "Karan Kanchan": "/New%20folder/8.png",
+  "Amaal Mallik": "/New%20folder/9.png",
+  "Dhvani Bhanushali": "/New%20folder/10.png",
 }
 
 /**
@@ -236,6 +244,15 @@ export default function HomePage({ performers, highlights = [] }: { performers: 
             {scheduleSeed.map((s) => (
               <Reveal key={s.id}>
                 <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-5 transition-colors hover:border-white/25 sm:p-6">
+                  {artistImages[s.title] && (
+                    <Image
+                      src={artistImages[s.title]}
+                      alt={`${s.title} event poster`}
+                      width={1920}
+                      height={1080}
+                      className="mb-4 aspect-video w-full rounded-xl object-cover"
+                    />
+                  )}
                   <div className="type-h3">{s.title}</div>
                   <div className="type-small mt-2 text-[var(--accent)]">{s.time}</div>
                 </div>
