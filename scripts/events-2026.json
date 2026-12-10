@@ -84,7 +84,7 @@
     "sortOrder": 6,
     "title": "Face of Galaxia",
     "theme": "Ramp Walk",
-    "thumbnail": "/events/17.png",
+    "thumbnail": "/events/18.png",
     "rules": [
       "Duration: 3 minutes.",
       "Participants must bring their own music track (MP3). Audio must be submitted at least 5 days before the event day.",
@@ -150,7 +150,7 @@
     "sortOrder": 10,
     "title": "Titans of Anantara",
     "theme": "Body Posing",
-    "thumbnail": "/events/18.png",
+    "thumbnail": "/events/19.png",
     "rules": [
       "Two height categories: up to 170 cm, and 170 cm and above.",
       "Top 2 athletes in each category receive a trophy, cash prize, and certificate. 3rd place receives a medal and certificate.",
@@ -279,7 +279,7 @@
     "sortOrder": 5,
     "title": "Mind Masters",
     "theme": "Chess",
-    "thumbnail": "/events/22.png",
+    "thumbnail": "/events/23.png",
     "rules": [
       "Knockout format.",
       "When time is over, the winner is decided by points.",
@@ -310,7 +310,7 @@
     "sortOrder": 7,
     "title": "Space Battle",
     "theme": "BGMI",
-    "thumbnail": "/bgmi.jpg",
+    "thumbnail": "/events/17.png",
     "rules": [
       "A team must have 4+1 players. Each team must have a team name.",
       "Teaming up with students from other departments is strictly not allowed.",
@@ -330,7 +330,7 @@
     "sortOrder": 8,
     "title": "Brand Battle",
     "theme": "Marketing Event",
-    "thumbnail": "/events/20.png",
+    "thumbnail": "/events/21.png",
     "rules": [
       "Each team may register up to 4 participants. Registration fee: ₹300 per team.",
       "All participants must be students of a recognised college or educational institution.",
@@ -351,7 +351,7 @@
     "sortOrder": 9,
     "title": "Bizz-War",
     "theme": "Shark Tank",
-    "thumbnail": "/events/19.png",
+    "thumbnail": "/events/20.png",
     "rules": [
       "A team may have up to 4 members. Only registered members may take part, and every team member must attend.",
       "Each team has 15 minutes to pitch, followed by 5 minutes for questions and answers.",
@@ -374,7 +374,7 @@
     "sortOrder": 10,
     "title": "Sale Star",
     "theme": "Sales Event",
-    "thumbnail": "/events/21.png",
+    "thumbnail": "/events/22.png",
     "rules": [
       "Each participant randomly selects one product from the mystery box. Participants may not choose a product in advance or exchange the selected item.",
       "Preparation: exactly 3 minutes to examine the product and prepare a pitch. Mobile phones, internet access, and outside assistance are not allowed during preparation.",
